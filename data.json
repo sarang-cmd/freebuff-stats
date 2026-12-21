@@ -54,5 +54,22 @@
       { "name": "Dresden walk", "count": "10+", "note": "At least 10" },
       { "name": "study dashboard", "count": "several", "note": "Not itemised" }
     ]
+  },
+  "watchers": {
+    "total": 15,
+    "items": [
+      { "name": "Chat watchers", "count": 5 },
+      { "name": "Scheduled jobs", "count": 5 },
+      { "name": "App alerts", "count": 5 }
+    ]
+  },
+  "alerts": {
+    "sources": [
+      { "name": "main Gmail", "count": 563 },
+      { "name": "calendar", "count": 17 },
+      { "name": "sarang.cmd Gmail", "count": 7 },
+      { "name": "infinityrazor3 Gmail", "count": 3 },
+      { "name": "GitHub issues", "count": 0 }
+    ]
   }
 }
