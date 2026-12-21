@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "title": "Freebuff by the numbers",
+    "owner": "Sarang",
+    "date": "2026-12-21",
+    "dateLabel": "21 December 2026",
+    "dateShort": "21.12.2026",
+    "snapshotTime": "21:20",
+    "cadence": "Rebuilt each night",
+    "heroNote": "Rebuilt each night from the day's work across every project, active or settled."
+  },
+  "glance": [
+    { "id": "projects", "value": 19, "label": "projects" },
+    { "id": "chats", "value": 31, "label": "chats" },
+    { "id": "running", "value": 5, "label": "chats running", "note": "at 21:20" },
+    { "id": "artifacts", "value": 33, "label": "artifacts" },
+    { "id": "watchers", "value": 15, "label": "watchers on" }
+  ]
+}
