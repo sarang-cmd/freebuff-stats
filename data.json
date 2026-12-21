@@ -35,5 +35,24 @@
     { "date": "2026-12-16", "chats": 9 },
     { "date": "2026-12-20", "chats": 1 },
     { "date": "2026-12-21", "chats": 17 }
-  ]
+  ],
+  "subagents": {
+    "orderedToday": 42,
+    "floorLabel": "Crews ordered, a floor",
+    "floorNote": "Exact per-chat counts are not public.",
+    "totalLabel": "42 ordered today, more across past days",
+    "pastDaysNote": "Council A, B and C account for today's 42. Crews from past days add more, so 42 is a floor.",
+    "crews": [
+      { "name": "Council A", "count": 14, "note": "Today" },
+      { "name": "Council B", "count": 14, "note": "Today" },
+      { "name": "Council C", "count": 14, "note": "Today" },
+      { "name": "Council D", "count": 0, "note": "Stopped", "state": "stopped" },
+      { "name": "AI 2027 site crew", "count": "10 to 20", "note": "Range" },
+      { "name": "ByTune", "count": "10 to 15", "note": "Per task across 5 tasks" },
+      { "name": "Pitwall", "count": 12, "note": "Logged" },
+      { "name": "lm-subs review", "count": 5, "note": "Logged" },
+      { "name": "Dresden walk", "count": "10+", "note": "At least 10" },
+      { "name": "study dashboard", "count": "several", "note": "Not itemised" }
+    ]
+  }
 }
