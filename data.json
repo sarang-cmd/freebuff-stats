@@ -71,5 +71,17 @@
       { "name": "infinityrazor3 Gmail", "count": 3 },
       { "name": "GitHub issues", "count": 0 }
     ]
+  },
+  "artifacts": {
+    "documents": 33,
+    "dailyRecapCards": 19,
+    "recapsByDay": [
+      { "date": "2026-12-15", "count": 4 },
+      { "date": "2026-12-16", "count": 3 },
+      { "date": "2026-12-17", "count": 3 },
+      { "date": "2026-12-18", "count": 3 },
+      { "date": "2026-12-19", "count": 3 },
+      { "date": "2026-12-20", "count": 3 }
+    ]
   }
 }
