@@ -15,5 +15,17 @@
     { "id": "running", "value": 5, "label": "chats running", "note": "at 21:20" },
     { "id": "artifacts", "value": 33, "label": "artifacts" },
     { "id": "watchers", "value": 15, "label": "watchers on" }
+  ],
+  "projects": [
+    { "name": "HL Study Dashboard", "chats": 6 },
+    { "name": "DragonDetector", "chats": 3 },
+    { "name": "Space 3D Prompt Collection", "chats": 2 },
+    { "name": "Dresden Old Town Walk", "chats": 2 },
+    { "name": "Dresden City Guide Map", "chats": 2 },
+    { "name": "Vercel Transfer Audit", "chats": 2 },
+    { "name": "AI 2027 On Track", "chats": 1 },
+    { "name": "ByTune", "chats": 1 },
+    { "name": "sarang.s-pit-wall", "chats": 1 },
+    { "name": "glance", "chats": 1 }
   ]
 }
