@@ -83,5 +83,18 @@
       { "date": "2026-12-19", "count": 3 },
       { "date": "2026-12-20", "count": 3 }
     ]
-  }
+  },
+  "rules": [
+    { "text": "Progress updates every 5 to 7 minutes.", "em": "every 5 to 7 minutes" },
+    { "text": "Never open windows on his laptop.", "em": "Never open windows" },
+    { "text": "No em or en dashes.", "em": "No em or en dashes" },
+    { "text": "Daily recap at 22:00.", "em": "22:00" },
+    { "text": "Ask before Obsidian writes.", "em": "Ask before Obsidian writes" },
+    { "text": "Brief before changes.", "em": "Brief before changes" },
+    { "text": "Five working sessions.", "em": "Five working sessions" },
+    { "text": "One sub-agent per small task.", "em": "One sub-agent per small task" },
+    { "text": "Real photos for guides.", "em": "Real photos" },
+    { "text": "Only say it works after the system shows it.", "em": "Only say it works after the system shows it" },
+    { "text": "For deadlines name the date and say he must act.", "em": "name the date and say he must act" }
+  ]
 }
