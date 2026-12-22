@@ -33,11 +33,11 @@ GitHub Pages serves the new files after its normal build, usually within a minut
 
 The Worker is `freebuff-stats-refresh`. Its health endpoint is `https://freebuff-stats-refresh.sar-brawlstars.workers.dev/`. The schedule is a Cloudflare cron trigger, not a GitHub Actions workflow.
 
+The Worker authenticates as a private GitHub App named `Freebuff Stats Refresh`, installed on this repository only. The app has `Contents: Read and write` for `sarang-cmd/freebuff-stats`. Its private key lives in Cloudflare Workers KV. Each run mints a short-lived installation token, so no personal access token is needed.
+
+To set up or reconnect the app, open `https://freebuff-stats-refresh.sar-brawlstars.workers.dev/setup`. The page asks GitHub to create the app, then asks you to install it on `sarang-cmd/freebuff-stats`.
+
 To publish new numbers, write a complete dashboard snapshot to the `source` key in the Worker KV namespace. The next nightly run checks it, stamps it and commits both files. The job rejects a snapshot that is missing required sections or contains an em dash or en dash.
-
-Secrets used by the Worker:
-
-- `GITHUB_STATS_TOKEN`: a fine-grained GitHub token with `Contents: Read and write` on `sarang-cmd/freebuff-stats`.
 
 ### Data shape
 
