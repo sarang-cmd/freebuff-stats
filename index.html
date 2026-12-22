@@ -1,629 +1,537 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Freebuff by the numbers / 21 December 2026</title>
-  <meta name="description" content="A nightly ledger of Sarang's Freebuff activity: projects, chats, crews, watchers, alerts, artifacts and standing rules.">
-  <meta name="theme-color" content="#0b0a09">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a09'/%3E%3Cpath d='M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11' stroke='%23ff6534' stroke-width='2.4'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freebuff by the numbers / 21 December 2026</title>
+<meta name="description" content="A nightly ledger of Sarang's Freebuff activity: projects, chats, crews, watchers, alerts, artifacts and standing rules.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a09'/%3E%3Cpath d='M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11' stroke='%23ff6534' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="critical-css">
+:root{--bg:#0b0a09;--bg-2:#12100e;--ink:#f1eadc;--ink-soft:#d3c9b8;--muted:#9b9183;--faint:#857c6e;--line:rgba(235, 224, 206, 0.14);--line-strong:rgba(235, 224, 206, 0.28);--accent:#ff6534;--accent-soft:rgba(255, 101, 52, 0.12);--accent-deep:#c54016;--paper:#ebe3d2;--paper-ink:#171410;--paper-soft:#473f34;--paper-muted:#6c6151;--paper-line:rgba(23, 20, 16, 0.2);--paper-accent:#b63b15;--serif:"Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;--sans:"Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;--mono:"DM Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;--wrap:1360px;--gutter:clamp(1.25rem, 4.6vw, 4.5rem);--topbar-h:68px;--section-pad:clamp(5rem, 9vw, 8.5rem);--ease:cubic-bezier(0.16, 1, 0.3, 1);--plot-h:clamp(300px, 36vw, 420px);--plot-pad:3.25rem}
+*,::after,::before{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body,figcaption,figure,h1,h2,h3,p{margin:0}
+a{color:inherit}
+svg{max-width:100%}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:#170b06}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.rules :focus-visible{outline-color:var(--paper-accent)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:fixed;top:.75rem;left:.75rem;z-index:300;padding:.8rem 1rem;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transform:translateY(-200%);transition:transform .3s var(--ease)}
+.skip-link:focus{transform:translateY(0)}
+.noscript-note{z-index:2;width:min(100% - 2*var(--gutter),var(--wrap));margin:calc(var(--topbar-h) + 1rem) auto 0;padding:.9rem 1rem;border:1px solid var(--accent);background:var(--bg-2);color:var(--ink);font-size:.92rem}
+#atmosphere{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.88}
+.noscript-note,.wrap,main{position:relative}
+.wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
+.noscript-note+main,main{z-index:1}
+.progress-top,.topbar{position:fixed;inset:0 0 auto 0}
+.progress-top{display:none;z-index:140;height:2px;background:rgba(235,224,206,.08);pointer-events:none}
+.progress-top span{display:block;width:100%;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left center}
+.topbar{z-index:100;height:var(--topbar-h);border-bottom:1px solid transparent;transition:background-color .35s ease,border-color .35s ease}
+.topbar.is-scrolled,body.menu-open .topbar{background:rgba(11,10,9,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.topbar__inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(100% - 2*var(--gutter),var(--wrap));height:100%;margin-inline:auto}
+.brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink);text-decoration:none}
+.brand__mark{width:22px;height:22px;color:var(--accent);transition:transform .8s var(--ease)}
+.brand__mark path,.colophon__brand path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.brand:hover .brand__mark{transform:rotate(90deg)}
+.brand__name{padding-bottom:2px;font-family:var(--serif);font-size:1.32rem;font-weight:500;line-height:1;letter-spacing:-.02em}
+.brand__tag{margin-top:2px;padding:.3rem .45rem .25rem;border:1px solid var(--line-strong);color:var(--muted);font-size:.58rem}
+.brand__tag,.index-toggle,.topbar__meta{font-family:var(--mono);line-height:1;letter-spacing:.16em;text-transform:uppercase}
+.topbar__meta{position:absolute;left:50%;transform:translateX(-50%);color:var(--faint);font-size:.62rem;white-space:nowrap}
+.index-toggle{display:inline-flex;align-items:center;gap:.75rem;padding:.65rem 0 .65rem .75rem;border:0;background:0 0;color:var(--ink);font-size:.66rem;cursor:pointer}
+.index-toggle__label{min-width:2.8em;text-align:right}
+.index-toggle__icon{position:relative;display:inline-block;width:20px;height:12px}
+.index-toggle__icon i{position:absolute;right:0;display:block;height:1px;background:currentColor;transition:transform .4s var(--ease),width .4s var(--ease),top .4s var(--ease)}
+.index-toggle__icon i:first-child{top:2px;width:20px}
+.index-toggle__icon i:last-child{top:9px;width:13px}
+.index-toggle:hover .index-toggle__icon i:last-child{width:20px}
+.index-toggle[aria-expanded=true] .index-toggle__icon i:first-child{top:6px;transform:rotate(45deg)}
+.index-toggle[aria-expanded=true] .index-toggle__icon i:last-child{top:6px;width:20px;transform:rotate(-45deg)}
+.index-panel{position:fixed;inset:var(--topbar-h)0 0 0;z-index:90;overflow-y:auto;overscroll-behavior:contain;background:rgba(11,10,9,.965);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);opacity:0;transform:translateY(-12px);transition:opacity .35s ease,transform .45s var(--ease)}
+.index-panel.is-open{opacity:1;transform:none}
+.index-panel__inner{display:flex;flex-direction:column;min-height:100%;padding-block:clamp(1.6rem,4vh,3.2rem) 1.8rem}
+.index-panel__top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:1.05rem;border-bottom:1px solid var(--line)}
+.index-panel__hint{color:var(--muted);font-family:var(--mono);font-size:.62rem;line-height:1;letter-spacing:.14em;text-transform:uppercase}
+.index-panel__title{margin:clamp(1.4rem,4vh,2.8rem)0 clamp(1rem,3vh,2.2rem);font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.5rem);font-weight:340;line-height:1;letter-spacing:-.035em}
+.hero__line em,.index-panel__title em{color:var(--accent);font-style:italic;font-weight:300}
+.index-nav__list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(1.5rem,5vw,6rem);margin:0;padding:0;list-style:none}
+.index-nav__list li{border-bottom:1px solid var(--line)}
+.index-nav a{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;align-items:baseline;gap:.8rem;padding:clamp(.72rem,1.25vh,1.05rem)0;color:var(--ink-soft);text-decoration:none;transition:color .25s ease,padding-left .35s var(--ease)}
+.index-nav a:hover{padding-left:.55rem;color:var(--accent)}
+.index-nav__num{color:var(--accent);font-family:var(--mono);font-size:.62rem;letter-spacing:.1em}
+.index-nav__name{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.92rem);font-weight:350;line-height:1.1;letter-spacing:-.02em}
+.index-nav__note,.index-panel__foot{color:var(--faint);font-family:var(--mono);text-transform:uppercase}
+.index-nav__note{font-size:.58rem;letter-spacing:.1em;white-space:nowrap}
+.index-panel__foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 1rem;margin-top:auto;padding-top:clamp(2rem,5vh,4rem);font-size:.6rem;letter-spacing:.14em}
+.progress-rail,.rail__readout{display:flex;color:var(--muted)}
+.progress-rail{position:fixed;top:50%;right:clamp(.75rem,1.6vw,1.5rem);z-index:60;flex-direction:column;align-items:center;gap:.8rem;pointer-events:none;transform:translateY(-50%)}
+.rail__readout{align-items:baseline;gap:.18rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.08em}
+.rail__readout b{color:var(--accent);font-size:.72rem;font-weight:500}
+.hero__chapters i,.hero__issue i,.rail__readout i{color:var(--faint);font-style:normal}
+.rail__track{position:relative;width:1px;height:clamp(140px,28vh,240px);background:var(--line-strong)}
+.rail__ticks{position:absolute;inset:0;z-index:1}
+.rail__tick{position:absolute;right:-2px;width:5px;height:1px;background:var(--line-strong);transition:width .3s var(--ease),background-color .3s ease,right .3s var(--ease)}
+.rail__tick.is-active{right:-5px;width:11px;background:var(--accent)}
+.rail__fill{position:absolute;inset:0;z-index:2;background:var(--accent);transform:scaleY(0);transform-origin:top center}
+.rail__word{margin-top:.15rem;color:var(--faint);font-family:var(--mono);font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;writing-mode:vertical-rl}
+.progress-rail.is-paper,.progress-rail.is-paper .rail__readout{color:var(--paper-soft)}
+.progress-rail.is-paper .rail__readout b{color:var(--paper-accent)}
+.progress-rail.is-paper .rail__readout i,.progress-rail.is-paper .rail__word{color:var(--paper-muted)}
+.progress-rail.is-paper .rail__track{background:rgba(23,20,16,.25)}
+.progress-rail.is-paper .rail__tick{background:rgba(23,20,16,.3)}
+.progress-rail.is-paper .rail__fill,.progress-rail.is-paper .rail__tick.is-active{background:var(--paper-accent)}
+html.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .85s var(--ease),transform .95s var(--ease);transition-delay:var(--delay, 0ms)}
+html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
+.hero{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;padding-top:calc(var(--topbar-h) + clamp(2.4rem,7vh,5rem));padding-bottom:clamp(1.5rem,3.6vh,2.6rem);overflow:hidden}
+.hero::before{content:"";background:radial-gradient(58% 56%at 82% 28%,rgba(255,101,52,.12),transparent 68%),linear-gradient(180deg,transparent 72%,rgba(11,10,9,.72) 100%)}
+.hero::before,.hero__art{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero__orb{position:absolute;top:clamp(10.8rem,21.5vh,12.5rem);right:max(var(--gutter),calc((100% - var(--wrap))/2));width:clamp(270px,32vw,460px);aspect-ratio:1;border-radius:50%;background:repeating-linear-gradient(118deg,rgba(255,240,222,.045)0 1px,transparent 1px 6px),radial-gradient(circle at 31% 28%,#ffc08a 0,#ff8a4c 15%,#f4602c 41%,#c23e13 71%,#77230b 100%);box-shadow:0 0 0 1px rgba(255,143,85,.28),0 0 140px rgba(255,101,52,.18),inset -42px -48px 90px rgba(37,9,2,.48);animation:orbIn 1.8s var(--ease) both,orbFloat 16s ease-in-out 1.8s infinite alternate}
+.hero__orb::after,.hero__orb::before{content:"";position:absolute;inset:11%;border:1px solid rgba(255,240,220,.2);border-radius:50%}
+.hero__orb::after{inset:-9%;border:1px solid rgba(255,101,52,.26);border-left-color:transparent;transform:rotate(-30deg)}
+.hero__inner{position:relative;z-index:2;display:flex;flex:1 0 auto;flex-direction:column}
+.hero__eyebrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-bottom:clamp(1.1rem,3vh,2rem);border-bottom:1px solid var(--line)}
+.hero__issue{color:var(--muted);font-family:var(--mono);font-size:.64rem;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.hero__chapters i,.hero__issue i{margin:0 .25rem}
+.hero__title{margin-top:clamp(2.4rem,7vh,4.8rem);color:var(--ink);font-family:var(--serif);font-weight:360;line-height:.83;letter-spacing:-.055em;font-variation-settings:"opsz"144,"SOFT"12,"WONK"0}
+.hero__line{display:block;overflow:hidden;margin-bottom:-.08em;padding-bottom:.09em}
+.hero__line-inner{display:block;transform:translateY(112%);animation:lineUp 1.15s var(--ease) both}
+.hero__line--one .hero__line-inner{font-size:clamp(4.9rem,13.4vw,12.4rem);font-weight:380;animation-delay:.12s}
+.hero__line--two{margin-top:-.015em}
+.hero__line--two .hero__line-inner{font-size:clamp(3.4rem,9.1vw,8.7rem);font-weight:340;line-height:1.02;letter-spacing:-.045em;animation-delay:.26s}
+.hero__line em{margin-right:.04em;letter-spacing:-.035em;font-variation-settings:"opsz"144,"SOFT"60,"WONK"1}
+.hero__date time,.hero__nowrap{white-space:nowrap}
+.hero__foot{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;align-items:end;gap:clamp(1.5rem,4vw,4.5rem);margin-top:auto;padding-top:clamp(2.8rem,8vh,5.8rem)}
+.hero__date{display:flex;flex-direction:column;gap:.45rem;min-width:14rem}
+.hero__time,.micro{color:var(--muted);font-family:var(--mono);font-size:.62rem;line-height:1;letter-spacing:.18em;text-transform:uppercase}
+.hero__date time{color:var(--ink);font-family:var(--serif);font-size:clamp(1.7rem,2.6vw,2.5rem);font-weight:350;line-height:1.05;letter-spacing:-.025em}
+.hero__time{color:var(--faint);line-height:1.4;letter-spacing:.12em}
+.hero__note{max-width:33ch;padding:.25rem 0 .3rem clamp(1rem,2vw,1.7rem);border-left:1px solid var(--line-strong);color:var(--ink-soft);font-size:clamp(.95rem,1.1vw,1.06rem);line-height:1.6}
+</style>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <canvas id="atmosphere" aria-hidden="true"></canvas>
-  <div class="progress-top" aria-hidden="true"><span id="progressTopFill"></span></div>
-
-  <header class="topbar" id="topbar">
-    <div class="topbar__inner">
-      <a class="brand" href="#cover" aria-label="Freebuff by the numbers, back to top">
-        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M21.1 6.75L2.9 17.25"/></svg>
-        <span class="brand__name">Freebuff</span>
-        <span class="brand__tag">Ledger</span>
-      </a>
-      <span class="topbar__meta" id="topbarMeta" aria-hidden="true">Sarang / 2026</span>
-      <button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">
-        <span class="index-toggle__label" id="indexToggleLabel">Index</span>
-        <span class="index-toggle__icon" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </header>
-
-  <div class="index-panel" id="indexPanel" hidden>
-    <div class="wrap index-panel__inner">
-      <div class="index-panel__top">
-        <span class="kicker"><span class="kicker__num">00</span> Contents</span>
-        <span class="index-panel__hint">Eight chapters / one sitting</span>
-      </div>
-      <nav class="index-nav" aria-label="Page index">
-        <p class="index-panel__title">Read the <em>ledger.</em></p>
-        <ol class="index-nav__list">
-          <li><a href="#glance"><span class="index-nav__num">01</span><span class="index-nav__name">Tonight at a glance</span><span class="index-nav__note">Five numbers</span></a></li>
-          <li><a href="#projects"><span class="index-nav__num">02</span><span class="index-nav__name">Projects and chats</span><span class="index-nav__note">Chats per project</span></a></li>
-          <li><a href="#activity"><span class="index-nav__num">03</span><span class="index-nav__name">Activity by day</span><span class="index-nav__note">Day by day</span></a></li>
-          <li><a href="#crews"><span class="index-nav__num">04</span><span class="index-nav__name">Sub-agents</span><span class="index-nav__note">Crew ledger</span></a></li>
-          <li><a href="#watchers"><span class="index-nav__num">05</span><span class="index-nav__name">Watchers and alerts</span><span class="index-nav__note">Watch log</span></a></li>
-          <li><a href="#artifacts"><span class="index-nav__num">06</span><span class="index-nav__name">Artifacts and recaps</span><span class="index-nav__note">Documents and cards</span></a></li>
-          <li><a href="#rules"><span class="index-nav__num">07</span><span class="index-nav__name">Your rules, wired in</span><span class="index-nav__note">Standing rules</span></a></li>
-          <li><a href="#updates"><span class="index-nav__num">08</span><span class="index-nav__name">How this page updates</span><span class="index-nav__note">Colophon</span></a></li>
-        </ol>
-      </nav>
-      <div class="index-panel__foot">
-        <span>Snapshot / <span id="indexFootDate">21 December 2026</span></span>
-        <span>Rebuilt each night</span>
-      </div>
-    </div>
-  </div>
-
-  <aside class="progress-rail" aria-hidden="true">
-    <span class="rail__readout"><b id="railChapter">00</b><i>/ 08</i></span>
-    <div class="rail__track" id="railTrack"><span class="rail__fill" id="railFill"></span></div>
-    <span class="rail__word">Scroll</span>
-  </aside>
-
-  <noscript><p class="noscript-note">This ledger draws its numbers with JavaScript. Turn it on to see the counts and charts.</p></noscript>
-
-  <main id="main">
-    <section class="hero" id="cover" data-chapter="00" data-label="Cover">
-      <div class="hero__art" aria-hidden="true"><div class="hero__orb"></div></div>
-      <div class="wrap hero__inner">
-        <div class="hero__eyebrow hero-entrance" style="--d:.05s">
-          <span class="kicker"><span class="kicker__dot"></span> Activity ledger</span>
-          <span class="hero__issue">Vol. 01 <i>/</i> 2026</span>
-        </div>
-        <h1 class="hero__title">
-          <span class="hero__line hero__line--one"><span class="hero__line-inner">Freebuff</span></span>
-          <span class="hero__line hero__line--two"><span class="hero__line-inner"><em>by the</em> <span class="hero__nowrap">numbers.</span></span></span>
-        </h1>
-        <div class="hero__foot">
-          <div class="hero__date hero-entrance" style="--d:.72s">
-            <span class="micro">Snapshot</span>
-            <time id="heroDate" datetime="2026-12-21">21 December 2026</time>
-            <span class="hero__time" id="heroTime">Taken at 21:20</span>
-          </div>
-          <p class="hero__note hero-entrance" style="--d:.82s" id="heroNote">Rebuilt each night from the day's work across every project, active or settled.</p>
-          <div class="seal hero-entrance" style="--d:.92s" aria-hidden="true">
-            <svg class="seal__ring" viewBox="0 0 160 160">
-              <defs><path id="sealPath" d="M 80,80 m -61,0 a 61,61 0 1,1 122,0 a 61,61 0 1,1 -122,0"/></defs>
-              <text><textPath href="#sealPath" startOffset="0" textLength="370" lengthAdjust="spacing">FREEBUFF BY THE NUMBERS · 21 DEC 2026 · </textPath></text>
-            </svg>
-            <svg class="seal__star" viewBox="0 0 60 60"><path d="M30 7v46M10.1 18.5l39.8 23M49.9 18.5L10.1 41.5"/></svg>
-          </div>
-        </div>
-        <div class="hero__bottom hero-entrance" style="--d:1.02s">
-          <a class="hero__scroll" href="#glance"><span>Begin</span><i aria-hidden="true"></i></a>
-          <span class="hero__chapters">Eight chapters <i>/</i> 01 snapshot</span>
-        </div>
-      </div>
-    </section>
-    <section class="chapter glance" id="glance" data-chapter="01" data-label="Tonight">
-      <div class="wrap">
-        <header class="chapter-head reveal">
-          <div class="chapter-head__meta">
-            <span class="kicker"><span class="kicker__num">01</span> Tonight</span>
-            <span class="chapter-head__side" id="glanceSide">Snapshot / 21:20</span>
-          </div>
-          <div class="chapter-head__row">
-            <h2 class="section-title">Tonight at <em>a glance</em></h2>
-            <p class="deck">The whole desk in five numbers, across every project, active or settled.</p>
-          </div>
-        </header>
-        <div class="stats" id="glanceStats" role="list" aria-label="Tonight at a glance"></div>
-      </div>
-    </section>
-
-    <section class="chapter projects" id="projects" data-chapter="02" data-label="Projects and chats">
-      <div class="wrap projects__grid">
-        <div class="projects__intro reveal">
-          <div class="chapter-head__meta">
-            <span class="kicker"><span class="kicker__num">02</span> Work</span>
-            <span class="chapter-head__side">Project rows</span>
-          </div>
-          <h2 class="section-title">Projects <em>and chats</em></h2>
-          <p class="deck" id="projectsDeck">Ten projects hold 21 of tonight's 31 chats. The rest of the work sits in nine quieter projects.</p>
-          <div class="project-lead">
-            <span class="micro">Out in front</span>
-            <div class="project-lead__main">
-              <span class="project-lead__num" id="projectLeadCount" data-count="6">6</span>
-              <div class="project-lead__copy"><strong id="projectLeadName">HL Study Dashboard</strong><span>chats in the lead</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="projects__chart reveal" style="--delay:120ms">
-          <figure class="bar-figure" data-chart="projects">
-            <figcaption class="figure-cap"><span>Chats per project</span><span id="projectCap">10 projects / 21 chats shown</span></figcaption>
-            <ol class="hbars" id="projectChart" aria-label="Chats per project"></ol>
-            <p class="figure-note" id="projectNote">The rows above hold 21 of 31 chats. The other 9 projects hold 10 chats between them.</p>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter activity" id="activity" data-chapter="03" data-label="Activity by day">
-      <div class="wrap">
-        <header class="chapter-head reveal">
-          <div class="chapter-head__meta">
-            <span class="kicker"><span class="kicker__num">03</span> Rhythm</span>
-            <span class="chapter-head__side" id="activitySide">09 Nov to 21 Dec 2026</span>
-          </div>
-          <div class="chapter-head__row">
-            <h2 class="section-title">Activity <em>by day</em></h2>
-            <p class="deck" id="activityDeck">Six days with activity, from 9 November to 21 December 2026. Today alone holds 17 of the 31 chats.</p>
-          </div>
-        </header>
-        <figure class="vchart-figure reveal" data-chart="activity" style="--delay:100ms">
-          <figcaption class="figure-cap"><span>Chats per day</span><span id="activityCap">6 active days / 31 chats</span></figcaption>
-          <div class="vchart">
-            <div class="vchart__axis" id="activityAxis" aria-hidden="true"></div>
-            <div class="vchart__main">
-              <div class="vchart__plot">
-                <div class="vchart__scale" id="activityScale" aria-hidden="true"></div>
-                <ol class="vchart__bars" id="activityBars" aria-label="Chats per active day"></ol>
-              </div>
-              <ol class="vchart__dates" id="activityDates" aria-hidden="true"></ol>
-            </div>
-          </div>
-          <p class="figure-note" id="activityNote">Quiet days are left out. 17 of 31 chats happened today, 21 December.</p>
-        </figure>
-      </div>
-    </section>
-    <section class="chapter crews" id="crews" data-chapter="04" data-label="Sub-agents">
-      <div class="wrap">
-        <header class="chapter-head reveal">
-          <div class="chapter-head__meta">
-            <span class="kicker"><span class="kicker__num">04</span> Crews</span>
-            <span class="chapter-head__side">Crews ordered, a floor</span>
-          </div>
-          <div class="chapter-head__row">
-            <h2 class="section-title"><span class="nowrap">Sub-<em>agents</em></span></h2>
-            <p class="deck">The councils, site crews and reviews that ran under the main chats. Exact per-chat counts are not public, so treat these crew orders as a floor.</p>
-          </div>
-        </header>
-        <div class="crews__grid">
-          <aside class="crews__summary reveal" aria-label="Sub-agents ordered today">
-            <div class="crews__headline">
-              <span class="crews__number" id="crewTotal" data-count="42">42</span>
-              <span class="crews__today">ordered<br>today</span>
-            </div>
-            <div class="tally" id="crewTally" aria-hidden="true"></div>
-            <p class="crews__explain" id="crewExplain">Council A, B and C account for today's 42. Crews from past days add more, so 42 is a floor. Exact per-chat counts are not public.</p>
-          </aside>
-          <div class="crews__ledger reveal" style="--delay:120ms">
-            <div class="floor-bar">
-              <span class="floor-bar__tag"><i aria-hidden="true"></i><span id="floorLabel">Crews ordered, a floor</span></span>
-              <span class="floor-bar__note" id="floorNote">Exact per-chat counts are not public.</span>
-            </div>
-            <table class="crew-table">
-              <caption class="sr-only">Crews ordered, a floor. Exact per-chat counts are not public.</caption>
-              <thead><tr><th scope="col">Crew</th><th scope="col">Sub-agents</th><th scope="col">Note</th></tr></thead>
-              <tbody id="crewRows"></tbody>
-            </table>
-            <p class="crews__total"><span class="crews__total-mark" aria-hidden="true"></span><span id="crewTotalLine">42 ordered today, more across past days</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter watch" id="watchers" data-chapter="05" data-label="Watchers and alerts">
-      <div class="wrap">
-        <header class="chapter-head reveal">
-          <div class="chapter-head__meta">
-            <span class="kicker"><span class="kicker__num">05</span> Watch</span>
-            <span class="chapter-head__side" id="watchSide">Snapshot / 21:20</span>
-          </div>
-          <div class="chapter-head__row">
-            <h2 class="section-title">Watchers <em>and alerts</em></h2>
-            <p class="deck" id="watchDeck">Three kinds of watcher, 15 on in total. Five alert sources fired 590 alerts.</p>
-          </div>
-        </header>
-        <div class="watch__grid">
-          <div class="watch__panel watch__panel--watchers reveal">
-            <div class="watch__panel-head">
-              <span class="micro">On watch</span>
-              <span class="watch__big"><span id="watcherTotal" data-count="15">15</span><small>watchers on</small></span>
-            </div>
-            <ul class="watcher-list" id="watcherList"></ul>
-          </div>
-          <div class="watch__panel watch__panel--alerts reveal" style="--delay:120ms">
-            <div class="watch__panel-head watch__panel-head--alerts">
-              <div>
-                <span class="micro">Alerts fired</span>
-                <span class="watch__big"><span id="alertTotal" data-count="590">590</span></span>
-              </div>
-              <p class="watch__brief" id="alertBrief">Main Gmail carries 563 of them. GitHub issues fired none.</p>
-            </div>
-            <ul class="alert-list" id="alertList" data-chart="alerts"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chapter artifacts" id="artifacts" data-chapter="06" data-label="Artifacts and recaps">
-      <div class="wrap">
-        <header class="chapter-head reveal">
-          <div class="chapter-head__meta">
-            <span class="kicker"><span class="kicker__num">06</span> Output</span>
-            <span class="chapter-head__side">Documents and daily recaps</span>
-          </div>
-          <div class="chapter-head__row">
-            <h2 class="section-title">Artifacts <em>and recaps</em></h2>
-            <p class="deck" id="artifactsDeck">33 documents kept. 19 of them are daily recap cards, gathered across six evenings.</p>
-          </div>
-        </header>
-        <div class="artifacts__grid">
-          <div class="artifacts__summary reveal">
-            <div class="artifact-stat">
-              <span class="artifact-stat__value" id="docTotal" data-count="33">33</span>
-              <div class="artifact-stat__copy"><span class="artifact-stat__label">documents</span><span class="artifact-stat__sub">written and kept</span></div>
-            </div>
-            <div class="artifact-stat artifact-stat--recap">
-              <span class="artifact-stat__value" id="recapTotalBig" data-count="19">19</span>
-              <div class="artifact-stat__copy"><span class="artifact-stat__label">daily recap cards</span><span class="artifact-stat__sub" id="recapOfDocs">of the 33 documents</span></div>
-            </div>
-            <div class="doc-grid" id="docGrid" aria-hidden="true"></div>
-            <div class="doc-legend">
-              <span><i class="is-recap" aria-hidden="true"></i>Daily recap cards <b id="legendRecap">19</b></span>
-              <span><i aria-hidden="true"></i>Other documents <b id="legendOther">14</b></span>
-            </div>
-          </div>
-          <div class="recaps reveal" style="--delay:120ms">
-            <div class="recaps__head">
-              <div><span class="micro">Recap cards per day</span><h3 class="recaps__title">Evening by evening.</h3></div>
-              <span class="recaps__meta" id="recapsMeta">6 days / 19 cards</span>
-            </div>
-            <ol class="recaps__list" id="recapList" aria-label="Daily recap cards per day"></ol>
-            <div class="recaps__foot"><span>All recap cards</span><strong id="recapTotalFoot" data-count="19">19</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="rules" id="rules" data-chapter="07" data-label="Your rules">
-      <div class="wrap rules__grid">
-        <div class="rules__intro reveal">
-          <div class="chapter-head__meta chapter-head__meta--paper">
-            <span class="kicker kicker--paper"><span class="kicker__num">07</span> Standing rules</span>
-            <span class="chapter-head__side">Wired in</span>
-          </div>
-          <h2 class="section-title">Your rules, <em>wired in.</em></h2>
-          <p class="deck deck--paper" id="rulesDeck">11 standing instructions behind every session. They travel with the work, from the first brief to the last check.</p>
-          <div class="rules__seal-wrap">
-            <div class="rules__count"><span class="rules__count-num" id="rulesCount" data-count="11">11</span><span>rules<br>in force</span></div>
-            <div class="rules__stamp" aria-hidden="true"><span>In force</span><strong id="rulesStampDate">21.12.2026</strong><span>Freebuff</span></div>
-          </div>
-        </div>
-        <ol class="rules-list" id="rulesList" aria-label="Standing rules"></ol>
-      </div>
-    </section>
-
-    <section class="chapter updates" id="updates" data-chapter="08" data-label="How this page updates">
-      <div class="wrap">
-        <div class="updates__grid">
-          <div class="updates__intro reveal">
-            <div class="chapter-head__meta">
-              <span class="kicker"><span class="kicker__num">08</span> Colophon</span>
-              <span class="chapter-head__side">One data file</span>
-            </div>
-            <h2 class="section-title section-title--small">How this page <em>updates</em></h2>
-            <p class="deck">Numbers live in <code>data.json</code>. A later job can refresh them without editing the code.</p>
-          </div>
-          <ol class="steps reveal" style="--delay:120ms">
-            <li class="step">
-              <span class="step__num">01</span>
-              <div class="step__body"><h3>Collect</h3><p>Each night, a job counts the day's work across every project, including settled ones, and writes a new <code>data.json</code>.</p></div>
-            </li>
-            <li class="step">
-              <span class="step__num">02</span>
-              <div class="step__body"><h3>Render</h3><p>When the site is served, every visit reads <code>data.json</code> and redraws the totals, charts and tables. Refresh the page for the latest snapshot. No framework and no build step.</p></div>
-            </li>
-            <li class="step">
-              <span class="step__num">03</span>
-              <div class="step__body"><h3>Open from disk</h3><p>Browsers block local data reads when a page is opened as a file. For that case, <code>index.html</code> carries a matching snapshot. On the web, <code>data.json</code> is the source.</p></div>
-            </li>
-          </ol>
-        </div>
-        <footer class="colophon">
-          <div class="colophon__brand">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M21.1 6.75L2.9 17.25"/></svg>
-            <span>Freebuff by the numbers</span>
-          </div>
-          <p class="colophon__meta">Snapshot <span id="footDate">21 December 2026</span> <i>/</i> Rebuilt each night</p>
-          <div class="colophon__links">
-            <a class="colophon__link" href="https://github.com/sarang-cmd/freebuff-stats" target="_blank" rel="noopener">Source on GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
-            <a class="colophon__link" href="#cover">Back to top <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5"/></svg></a>
-          </div>
-        </footer>
-      </div>
-    </section>
-  </main>
-
-  <script id="data-fallback" type="application/json">{
-  "meta": {
-    "title": "Freebuff by the numbers",
-    "owner": "Sarang",
-    "date": "2026-12-21",
-    "dateLabel": "21 December 2026",
-    "dateShort": "21.12.2026",
-    "snapshotTime": "21:20",
-    "cadence": "Rebuilt each night",
-    "heroNote": "Rebuilt each night from the day's work across every project, active or settled."
-  },
-  "glance": [
-    {
-      "id": "projects",
-      "value": 19,
-      "label": "projects"
-    },
-    {
-      "id": "chats",
-      "value": 31,
-      "label": "chats"
-    },
-    {
-      "id": "running",
-      "value": 5,
-      "label": "chats running",
-      "note": "at 21:20"
-    },
-    {
-      "id": "artifacts",
-      "value": 33,
-      "label": "artifacts"
-    },
-    {
-      "id": "watchers",
-      "value": 15,
-      "label": "watchers on"
-    }
-  ],
-  "projects": [
-    {
-      "name": "HL Study Dashboard",
-      "chats": 6
-    },
-    {
-      "name": "DragonDetector",
-      "chats": 3
-    },
-    {
-      "name": "Space 3D Prompt Collection",
-      "chats": 2
-    },
-    {
-      "name": "Dresden Old Town Walk",
-      "chats": 2
-    },
-    {
-      "name": "Dresden City Guide Map",
-      "chats": 2
-    },
-    {
-      "name": "Vercel Transfer Audit",
-      "chats": 2
-    },
-    {
-      "name": "AI 2027 On Track",
-      "chats": 1
-    },
-    {
-      "name": "ByTune",
-      "chats": 1
-    },
-    {
-      "name": "sarang.s-pit-wall",
-      "chats": 1
-    },
-    {
-      "name": "glance",
-      "chats": 1
-    }
-  ],
-  "activityByDay": [
-    {
-      "date": "2026-11-09",
-      "chats": 2
-    },
-    {
-      "date": "2026-12-05",
-      "chats": 1
-    },
-    {
-      "date": "2026-12-15",
-      "chats": 1
-    },
-    {
-      "date": "2026-12-16",
-      "chats": 9
-    },
-    {
-      "date": "2026-12-20",
-      "chats": 1
-    },
-    {
-      "date": "2026-12-21",
-      "chats": 17
-    }
-  ],
-  "subagents": {
-    "orderedToday": 42,
-    "floorLabel": "Crews ordered, a floor",
-    "floorNote": "Exact per-chat counts are not public.",
-    "totalLabel": "42 ordered today, more across past days",
-    "pastDaysNote": "Council A, B and C account for today's 42. Crews from past days add more, so 42 is a floor.",
-    "crews": [
-      {
-        "name": "Council A",
-        "count": 14,
-        "note": "Today"
-      },
-      {
-        "name": "Council B",
-        "count": 14,
-        "note": "Today"
-      },
-      {
-        "name": "Council C",
-        "count": 14,
-        "note": "Today"
-      },
-      {
-        "name": "Council D",
-        "count": 0,
-        "note": "Stopped",
-        "state": "stopped"
-      },
-      {
-        "name": "AI 2027 site crew",
-        "count": "10 to 20",
-        "note": "Range"
-      },
-      {
-        "name": "ByTune",
-        "count": "10 to 15",
-        "note": "Per task across 5 tasks"
-      },
-      {
-        "name": "Pitwall",
-        "count": 12,
-        "note": "Logged"
-      },
-      {
-        "name": "lm-subs review",
-        "count": 5,
-        "note": "Logged"
-      },
-      {
-        "name": "Dresden walk",
-        "count": "10+",
-        "note": "At least 10"
-      },
-      {
-        "name": "study dashboard",
-        "count": "several",
-        "note": "Not itemised"
-      }
-    ]
-  },
-  "watchers": {
-    "total": 15,
-    "items": [
-      {
-        "name": "Chat watchers",
-        "count": 5
-      },
-      {
-        "name": "Scheduled jobs",
-        "count": 5
-      },
-      {
-        "name": "App alerts",
-        "count": 5
-      }
-    ]
-  },
-  "alerts": {
-    "sources": [
-      {
-        "name": "main Gmail",
-        "count": 563
-      },
-      {
-        "name": "calendar",
-        "count": 17
-      },
-      {
-        "name": "sarang.cmd Gmail",
-        "count": 7
-      },
-      {
-        "name": "infinityrazor3 Gmail",
-        "count": 3
-      },
-      {
-        "name": "GitHub issues",
-        "count": 0
-      }
-    ]
-  },
-  "artifacts": {
-    "documents": 33,
-    "dailyRecapCards": 19,
-    "recapsByDay": [
-      {
-        "date": "2026-12-15",
-        "count": 4
-      },
-      {
-        "date": "2026-12-16",
-        "count": 3
-      },
-      {
-        "date": "2026-12-17",
-        "count": 3
-      },
-      {
-        "date": "2026-12-18",
-        "count": 3
-      },
-      {
-        "date": "2026-12-19",
-        "count": 3
-      },
-      {
-        "date": "2026-12-20",
-        "count": 3
-      }
-    ]
-  },
-  "rules": [
-    {
-      "text": "Progress updates every 5 to 7 minutes.",
-      "em": "every 5 to 7 minutes"
-    },
-    {
-      "text": "Never open windows on his laptop.",
-      "em": "Never open windows"
-    },
-    {
-      "text": "No em or en dashes.",
-      "em": "No em or en dashes"
-    },
-    {
-      "text": "Daily recap at 22:00.",
-      "em": "22:00"
-    },
-    {
-      "text": "Ask before Obsidian writes.",
-      "em": "Ask before Obsidian writes"
-    },
-    {
-      "text": "Brief before changes.",
-      "em": "Brief before changes"
-    },
-    {
-      "text": "Five working sessions.",
-      "em": "Five working sessions"
-    },
-    {
-      "text": "One sub-agent per small task.",
-      "em": "One sub-agent per small task"
-    },
-    {
-      "text": "Real photos for guides.",
-      "em": "Real photos"
-    },
-    {
-      "text": "Only say it works after the system shows it.",
-      "em": "Only say it works after the system shows it"
-    },
-    {
-      "text": "For deadlines name the date and say he must act.",
-      "em": "name the date and say he must act"
-    }
-  ]
-}</script>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="atmosphere" aria-hidden="true"></canvas>
+<div class="progress-top" aria-hidden="true"><span id="progressTopFill"></span></div>
+<header class="topbar" id="topbar">
+<div class="topbar__inner">
+<a class="brand" href="#cover" aria-label="Freebuff by the numbers, back to top">
+<svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M21.1 6.75L2.9 17.25"/></svg>
+<span class="brand__name">Freebuff</span>
+<span class="brand__tag">Ledger</span>
+</a>
+<span class="topbar__meta" id="topbarMeta" aria-hidden="true">Sarang / 2026</span>
+<button class="index-toggle" id="indexToggle" type="button" aria-expanded="false" aria-controls="indexPanel">
+<span class="index-toggle__label" id="indexToggleLabel">Index</span>
+<span class="index-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+</button>
+</div>
+</header>
+<div class="index-panel" id="indexPanel" hidden>
+<div class="wrap index-panel__inner">
+<div class="index-panel__top">
+<span class="kicker"><span class="kicker__num">00</span> Contents</span>
+<span class="index-panel__hint">Eight chapters / one sitting</span>
+</div>
+<nav class="index-nav" aria-label="Page index">
+<p class="index-panel__title">Read the <em>ledger.</em></p>
+<ol class="index-nav__list">
+<li><a href="#glance"><span class="index-nav__num">01</span><span class="index-nav__name">Tonight at a glance</span><span class="index-nav__note">Five numbers</span></a></li>
+<li><a href="#projects"><span class="index-nav__num">02</span><span class="index-nav__name">Projects and chats</span><span class="index-nav__note">Chats per project</span></a></li>
+<li><a href="#activity"><span class="index-nav__num">03</span><span class="index-nav__name">Activity by day</span><span class="index-nav__note">Day by day</span></a></li>
+<li><a href="#crews"><span class="index-nav__num">04</span><span class="index-nav__name">Sub-agents</span><span class="index-nav__note">Crew ledger</span></a></li>
+<li><a href="#watchers"><span class="index-nav__num">05</span><span class="index-nav__name">Watchers and alerts</span><span class="index-nav__note">Watch log</span></a></li>
+<li><a href="#artifacts"><span class="index-nav__num">06</span><span class="index-nav__name">Artifacts and recaps</span><span class="index-nav__note">Documents and cards</span></a></li>
+<li><a href="#rules"><span class="index-nav__num">07</span><span class="index-nav__name">Your rules, wired in</span><span class="index-nav__note">Standing rules</span></a></li>
+<li><a href="#updates"><span class="index-nav__num">08</span><span class="index-nav__name">How this page updates</span><span class="index-nav__note">Colophon</span></a></li>
+</ol>
+</nav>
+<div class="index-panel__foot">
+<span>Snapshot / <span id="indexFootDate">21 December 2026</span></span>
+<span>Rebuilt each night</span>
+</div>
+</div>
+</div>
+<aside class="progress-rail" aria-hidden="true">
+<span class="rail__readout"><b id="railChapter">00</b><i>/ 08</i></span>
+<div class="rail__track" id="railTrack"><span class="rail__fill" id="railFill"></span></div>
+<span class="rail__word">Scroll</span>
+</aside>
+<noscript><p class="noscript-note">This ledger draws its numbers with JavaScript. Turn it on to see the counts and charts.</p></noscript>
+<main id="main">
+<section class="hero" id="cover" data-chapter="00" data-label="Cover">
+<div class="hero__art" aria-hidden="true"><div class="hero__orb"></div></div>
+<div class="wrap hero__inner">
+<div class="hero__eyebrow hero-entrance" style="--d:.05s">
+<span class="kicker"><span class="kicker__dot"></span> Activity ledger</span>
+<span class="hero__issue">Vol. 01 <i>/</i> 2026</span>
+</div>
+<h1 class="hero__title">
+<span class="hero__line hero__line--one"><span class="hero__line-inner">Freebuff</span></span>
+<span class="hero__line hero__line--two"><span class="hero__line-inner"><em>by the</em> <span class="hero__nowrap">numbers.</span></span></span>
+</h1>
+<div class="hero__foot">
+<div class="hero__date hero-entrance" style="--d:.72s">
+<span class="micro">Snapshot</span>
+<time id="heroDate" datetime="2026-12-21">21 December 2026</time>
+<span class="hero__time" id="heroTime">Taken at 21:20</span>
+</div>
+<p class="hero__note hero-entrance" style="--d:.82s" id="heroNote">Rebuilt each night from the day's work across every project, active or settled.</p>
+<div class="seal hero-entrance" style="--d:.92s" aria-hidden="true">
+<svg class="seal__ring" viewBox="0 0 160 160">
+<defs><path id="sealPath" d="M 80,80 m -61,0 a 61,61 0 1,1 122,0 a 61,61 0 1,1 -122,0"/></defs>
+<text><textPath href="#sealPath" startOffset="0" textLength="370" lengthAdjust="spacing">FREEBUFF BY THE NUMBERS · 21 DEC 2026 · </textPath></text>
+</svg>
+<svg class="seal__star" viewBox="0 0 60 60"><path d="M30 7v46M10.1 18.5l39.8 23M49.9 18.5L10.1 41.5"/></svg>
+</div>
+</div>
+<div class="hero__bottom hero-entrance" style="--d:1.02s">
+<a class="hero__scroll" href="#glance"><span>Begin</span><i aria-hidden="true"></i></a>
+<span class="hero__chapters">Eight chapters <i>/</i> 01 snapshot</span>
+</div>
+</div>
+</section>
+<section class="chapter glance" id="glance" data-chapter="01" data-label="Tonight">
+<div class="wrap">
+<header class="chapter-head reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">01</span> Tonight</span>
+<span class="chapter-head__side" id="glanceSide">Snapshot / 21:20</span>
+</div>
+<div class="chapter-head__row">
+<h2 class="section-title">Tonight at <em>a glance</em></h2>
+<p class="deck">The whole desk in five numbers, across every project, active or settled.</p>
+</div>
+</header>
+<div class="stats" id="glanceStats" role="list" aria-label="Tonight at a glance"></div>
+</div>
+</section>
+<section class="chapter projects" id="projects" data-chapter="02" data-label="Projects and chats">
+<div class="wrap projects__grid">
+<div class="projects__intro reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">02</span> Work</span>
+<span class="chapter-head__side">Project rows</span>
+</div>
+<h2 class="section-title">Projects <em>and chats</em></h2>
+<p class="deck" id="projectsDeck">Ten projects hold 21 of tonight's 31 chats. The rest of the work sits in nine quieter projects.</p>
+<div class="project-lead">
+<span class="micro">Out in front</span>
+<div class="project-lead__main">
+<span class="project-lead__num" id="projectLeadCount" data-count="6">6</span>
+<div class="project-lead__copy"><strong id="projectLeadName">HL Study Dashboard</strong><span>chats in the lead</span></div>
+</div>
+</div>
+</div>
+<div class="projects__chart reveal" style="--delay:120ms">
+<figure class="bar-figure" data-chart="projects">
+<figcaption class="figure-cap"><span>Chats per project</span><span id="projectCap">10 projects / 21 chats shown</span></figcaption>
+<ol class="hbars" id="projectChart" aria-label="Chats per project"></ol>
+<p class="figure-note" id="projectNote">The rows above hold 21 of 31 chats. The other 9 projects hold 10 chats between them.</p>
+</figure>
+</div>
+</div>
+</section>
+<section class="chapter activity" id="activity" data-chapter="03" data-label="Activity by day">
+<div class="wrap">
+<header class="chapter-head reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">03</span> Rhythm</span>
+<span class="chapter-head__side" id="activitySide">09 Nov to 21 Dec 2026</span>
+</div>
+<div class="chapter-head__row">
+<h2 class="section-title">Activity <em>by day</em></h2>
+<p class="deck" id="activityDeck">Six days with activity, from 9 November to 21 December 2026. Today alone holds 17 of the 31 chats.</p>
+</div>
+</header>
+<figure class="vchart-figure reveal" data-chart="activity" style="--delay:100ms">
+<figcaption class="figure-cap"><span>Chats per day</span><span id="activityCap">6 active days / 31 chats</span></figcaption>
+<div class="vchart">
+<div class="vchart__axis" id="activityAxis" aria-hidden="true"></div>
+<div class="vchart__main">
+<div class="vchart__plot">
+<div class="vchart__scale" id="activityScale" aria-hidden="true"></div>
+<ol class="vchart__bars" id="activityBars" aria-label="Chats per active day"></ol>
+</div>
+<ol class="vchart__dates" id="activityDates" aria-hidden="true"></ol>
+</div>
+</div>
+<p class="figure-note" id="activityNote">Quiet days are left out. 17 of 31 chats happened today, 21 December.</p>
+</figure>
+</div>
+</section>
+<section class="chapter crews" id="crews" data-chapter="04" data-label="Sub-agents">
+<div class="wrap">
+<header class="chapter-head reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">04</span> Crews</span>
+<span class="chapter-head__side">Crews ordered, a floor</span>
+</div>
+<div class="chapter-head__row">
+<h2 class="section-title"><span class="nowrap">Sub-<em>agents</em></span></h2>
+<p class="deck">The councils, site crews and reviews that ran under the main chats. Exact per-chat counts are not public, so treat these crew orders as a floor.</p>
+</div>
+</header>
+<div class="crews__grid">
+<aside class="crews__summary reveal" aria-label="Sub-agents ordered today">
+<div class="crews__headline">
+<span class="crews__number" id="crewTotal" data-count="42">42</span>
+<span class="crews__today">ordered<br>today</span>
+</div>
+<div class="tally" id="crewTally" aria-hidden="true"></div>
+<p class="crews__explain" id="crewExplain">Council A, B and C account for today's 42. Crews from past days add more, so 42 is a floor. Exact per-chat counts are not public.</p>
+</aside>
+<div class="crews__ledger reveal" style="--delay:120ms">
+<div class="floor-bar">
+<span class="floor-bar__tag"><i aria-hidden="true"></i><span id="floorLabel">Crews ordered, a floor</span></span>
+<span class="floor-bar__note" id="floorNote">Exact per-chat counts are not public.</span>
+</div>
+<table class="crew-table">
+<caption class="sr-only">Crews ordered, a floor. Exact per-chat counts are not public.</caption>
+<thead><tr><th scope="col">Crew</th><th scope="col">Sub-agents</th><th scope="col">Note</th></tr></thead>
+<tbody id="crewRows"></tbody>
+</table>
+<p class="crews__total"><span class="crews__total-mark" aria-hidden="true"></span><span id="crewTotalLine">42 ordered today, more across past days</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter watch" id="watchers" data-chapter="05" data-label="Watchers and alerts">
+<div class="wrap">
+<header class="chapter-head reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">05</span> Watch</span>
+<span class="chapter-head__side" id="watchSide">Snapshot / 21:20</span>
+</div>
+<div class="chapter-head__row">
+<h2 class="section-title">Watchers <em>and alerts</em></h2>
+<p class="deck" id="watchDeck">Three kinds of watcher, 15 on in total. Five alert sources fired 590 alerts.</p>
+</div>
+</header>
+<div class="watch__grid">
+<div class="watch__panel watch__panel--watchers reveal">
+<div class="watch__panel-head">
+<span class="micro">On watch</span>
+<span class="watch__big"><span id="watcherTotal" data-count="15">15</span><small>watchers on</small></span>
+</div>
+<ul class="watcher-list" id="watcherList"></ul>
+</div>
+<div class="watch__panel watch__panel--alerts reveal" style="--delay:120ms">
+<div class="watch__panel-head watch__panel-head--alerts">
+<div>
+<span class="micro">Alerts fired</span>
+<span class="watch__big"><span id="alertTotal" data-count="590">590</span></span>
+</div>
+<p class="watch__brief" id="alertBrief">Main Gmail carries 563 of them. GitHub issues fired none.</p>
+</div>
+<ul class="alert-list" id="alertList" data-chart="alerts"></ul>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter artifacts" id="artifacts" data-chapter="06" data-label="Artifacts and recaps">
+<div class="wrap">
+<header class="chapter-head reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">06</span> Output</span>
+<span class="chapter-head__side">Documents and daily recaps</span>
+</div>
+<div class="chapter-head__row">
+<h2 class="section-title">Artifacts <em>and recaps</em></h2>
+<p class="deck" id="artifactsDeck">33 documents kept. 19 of them are daily recap cards, gathered across six evenings.</p>
+</div>
+</header>
+<div class="artifacts__grid">
+<div class="artifacts__summary reveal">
+<div class="artifact-stat">
+<span class="artifact-stat__value" id="docTotal" data-count="33">33</span>
+<div class="artifact-stat__copy"><span class="artifact-stat__label">documents</span><span class="artifact-stat__sub">written and kept</span></div>
+</div>
+<div class="artifact-stat artifact-stat--recap">
+<span class="artifact-stat__value" id="recapTotalBig" data-count="19">19</span>
+<div class="artifact-stat__copy"><span class="artifact-stat__label">daily recap cards</span><span class="artifact-stat__sub" id="recapOfDocs">of the 33 documents</span></div>
+</div>
+<div class="doc-grid" id="docGrid" aria-hidden="true"></div>
+<div class="doc-legend">
+<span><i class="is-recap" aria-hidden="true"></i>Daily recap cards <b id="legendRecap">19</b></span>
+<span><i aria-hidden="true"></i>Other documents <b id="legendOther">14</b></span>
+</div>
+</div>
+<div class="recaps reveal" style="--delay:120ms">
+<div class="recaps__head">
+<div><span class="micro">Recap cards per day</span><h3 class="recaps__title">Evening by evening.</h3></div>
+<span class="recaps__meta" id="recapsMeta">6 days / 19 cards</span>
+</div>
+<ol class="recaps__list" id="recapList" aria-label="Daily recap cards per day"></ol>
+<div class="recaps__foot"><span>All recap cards</span><strong id="recapTotalFoot" data-count="19">19</strong></div>
+</div>
+</div>
+</div>
+</section>
+<section class="rules" id="rules" data-chapter="07" data-label="Your rules">
+<div class="wrap rules__grid">
+<div class="rules__intro reveal">
+<div class="chapter-head__meta chapter-head__meta--paper">
+<span class="kicker kicker--paper"><span class="kicker__num">07</span> Standing rules</span>
+<span class="chapter-head__side">Wired in</span>
+</div>
+<h2 class="section-title">Your rules, <em>wired in.</em></h2>
+<p class="deck deck--paper" id="rulesDeck">11 standing instructions behind every session. They travel with the work, from the first brief to the last check.</p>
+<div class="rules__seal-wrap">
+<div class="rules__count"><span class="rules__count-num" id="rulesCount" data-count="11">11</span><span>rules<br>in force</span></div>
+<div class="rules__stamp" aria-hidden="true"><span>In force</span><strong id="rulesStampDate">21.12.2026</strong><span>Freebuff</span></div>
+</div>
+</div>
+<ol class="rules-list" id="rulesList" aria-label="Standing rules"></ol>
+</div>
+</section>
+<section class="chapter updates" id="updates" data-chapter="08" data-label="How this page updates">
+<div class="wrap">
+<div class="updates__grid">
+<div class="updates__intro reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">08</span> Colophon</span>
+<span class="chapter-head__side">One data file</span>
+</div>
+<h2 class="section-title section-title--small">How this page <em>updates</em></h2>
+<p class="deck">Numbers live in <code>data.json</code>. A later job can refresh them without editing the code.</p>
+</div>
+<ol class="steps reveal" style="--delay:120ms">
+<li class="step">
+<span class="step__num">01</span>
+<div class="step__body"><h3>Collect</h3><p>Each night, a job counts the day's work across every project, including settled ones, and writes a new <code>data.json</code>.</p></div>
+</li>
+<li class="step">
+<span class="step__num">02</span>
+<div class="step__body"><h3>Render</h3><p>When the site is served, every visit reads <code>data.json</code> and redraws the totals, charts and tables. Refresh the page for the latest snapshot. No framework and no build step.</p></div>
+</li>
+<li class="step">
+<span class="step__num">03</span>
+<div class="step__body"><h3>Open from disk</h3><p>Browsers block local data reads when a page is opened as a file. For that case, <code>index.html</code> carries a matching snapshot. On the web, <code>data.json</code> is the source.</p></div>
+</li>
+</ol>
+</div>
+<footer class="colophon">
+<div class="colophon__brand">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5v21M2.9 6.75l18.2 10.5M21.1 6.75L2.9 17.25"/></svg>
+<span>Freebuff by the numbers</span>
+</div>
+<p class="colophon__meta">Snapshot <span id="footDate">21 December 2026</span> <i>/</i> Rebuilt each night</p>
+<div class="colophon__links">
+<a class="colophon__link" href="https://github.com/sarang-cmd/freebuff-stats" target="_blank" rel="noopener">Source on GitHub <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10L10 2M4 2h6v6"/></svg></a>
+<a class="colophon__link" href="#cover">Back to top <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10V2M2.5 5.5L6 2l3.5 3.5"/></svg></a>
+</div>
+</footer>
+</div>
+</section>
+</main>
+<script id="data-fallback" type="application/json">{
+"meta": {
+"title": "Freebuff by the numbers",
+"owner": "Sarang",
+"date": "2026-12-21",
+"dateLabel": "21 December 2026",
+"dateShort": "21.12.2026",
+"snapshotTime": "21:20",
+"cadence": "Rebuilt each night",
+"heroNote": "Rebuilt each night from the day's work across every project, active or settled."
+},
+"glance": [
+{ "id": "projects", "value": 19, "label": "projects" },
+{ "id": "chats", "value": 31, "label": "chats" },
+{ "id": "running", "value": 5, "label": "chats running", "note": "at 21:20" },
+{ "id": "artifacts", "value": 33, "label": "artifacts" },
+{ "id": "watchers", "value": 15, "label": "watchers on" }
+],
+"projects": [
+{ "name": "HL Study Dashboard", "chats": 6 },
+{ "name": "DragonDetector", "chats": 3 },
+{ "name": "Space 3D Prompt Collection", "chats": 2 },
+{ "name": "Dresden Old Town Walk", "chats": 2 },
+{ "name": "Dresden City Guide Map", "chats": 2 },
+{ "name": "Vercel Transfer Audit", "chats": 2 },
+{ "name": "AI 2027 On Track", "chats": 1 },
+{ "name": "ByTune", "chats": 1 },
+{ "name": "sarang.s-pit-wall", "chats": 1 },
+{ "name": "glance", "chats": 1 }
+],
+"activityByDay": [
+{ "date": "2026-11-09", "chats": 2 },
+{ "date": "2026-12-05", "chats": 1 },
+{ "date": "2026-12-15", "chats": 1 },
+{ "date": "2026-12-16", "chats": 9 },
+{ "date": "2026-12-20", "chats": 1 },
+{ "date": "2026-12-21", "chats": 17 }
+],
+"subagents": {
+"orderedToday": 42,
+"floorLabel": "Crews ordered, a floor",
+"floorNote": "Exact per-chat counts are not public.",
+"totalLabel": "42 ordered today, more across past days",
+"pastDaysNote": "Council A, B and C account for today's 42. Crews from past days add more, so 42 is a floor.",
+"crews": [
+{ "name": "Council A", "count": 14, "note": "Today" },
+{ "name": "Council B", "count": 14, "note": "Today" },
+{ "name": "Council C", "count": 14, "note": "Today" },
+{ "name": "Council D", "count": 0, "note": "Stopped", "state": "stopped" },
+{ "name": "AI 2027 site crew", "count": "10 to 20", "note": "Range" },
+{ "name": "ByTune", "count": "10 to 15", "note": "Per task across 5 tasks" },
+{ "name": "Pitwall", "count": 12, "note": "Logged" },
+{ "name": "lm-subs review", "count": 5, "note": "Logged" },
+{ "name": "Dresden walk", "count": "10+", "note": "At least 10" },
+{ "name": "study dashboard", "count": "several", "note": "Not itemised" }
+]
+},
+"watchers": {
+"total": 15,
+"items": [
+{ "name": "Chat watchers", "count": 5 },
+{ "name": "Scheduled jobs", "count": 5 },
+{ "name": "App alerts", "count": 5 }
+]
+},
+"alerts": {
+"sources": [
+{ "name": "main Gmail", "count": 563 },
+{ "name": "calendar", "count": 17 },
+{ "name": "sarang.cmd Gmail", "count": 7 },
+{ "name": "infinityrazor3 Gmail", "count": 3 },
+{ "name": "GitHub issues", "count": 0 }
+]
+},
+"artifacts": {
+"documents": 33,
+"dailyRecapCards": 19,
+"recapsByDay": [
+{ "date": "2026-12-15", "count": 4 },
+{ "date": "2026-12-16", "count": 3 },
+{ "date": "2026-12-17", "count": 3 },
+{ "date": "2026-12-18", "count": 3 },
+{ "date": "2026-12-19", "count": 3 },
+{ "date": "2026-12-20", "count": 3 }
+]
+},
+"rules": [
+{ "text": "Progress updates every 5 to 7 minutes.", "em": "every 5 to 7 minutes" },
+{ "text": "Never open windows on his laptop.", "em": "Never open windows" },
+{ "text": "No em or en dashes.", "em": "No em or en dashes" },
+{ "text": "Daily recap at 22:00.", "em": "22:00" },
+{ "text": "Ask before Obsidian writes.", "em": "Ask before Obsidian writes" },
+{ "text": "Brief before changes.", "em": "Brief before changes" },
+{ "text": "Five working sessions.", "em": "Five working sessions" },
+{ "text": "One sub-agent per small task.", "em": "One sub-agent per small task" },
+{ "text": "Real photos for guides.", "em": "Real photos" },
+{ "text": "Only say it works after the system shows it.", "em": "Only say it works after the system shows it" },
+{ "text": "For deadlines name the date and say he must act.", "em": "name the date and say he must act" }
+]
+}
+</script>
 </body>
 </html>
