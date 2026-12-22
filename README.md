@@ -22,15 +22,26 @@ Then open `http://localhost:3000/`.
 
 You can also open `index.html` directly from disk. Browsers block `fetch()` for local files, so in that case `app.js` reads the identical snapshot inside `index.html`.
 
-## Update the numbers
+## Nightly refresh
 
-Edit `data.json`. When the site is served, each visit reads `data.json` and redraws every total, chart and table. A later job can refresh the numbers without touching the code.
+A scheduled Cloudflare Worker runs at 22:00 UTC each day. It reads the source snapshot from Cloudflare Workers KV, stamps `meta.refreshedAt`, and writes two files in one commit on `main`:
 
-For direct file opens, update the matching `<script id="data-fallback" type="application/json">` block in `index.html` too. The served page always prefers `data.json`. Sentences, captions and notes with numbers in them are computed in `app.js` from the data, so they stay in step.
+- `data.json`, the canonical data served with the page.
+- The `<script id="data-fallback" type="application/json">` block in `index.html`, with the same data for direct file opens.
+
+GitHub Pages serves the new files after its normal build, usually within a minute.
+
+The Worker is `freebuff-stats-refresh`. Its health endpoint is `https://freebuff-stats-refresh.sar-brawlstars.workers.dev/`. The schedule is a Cloudflare cron trigger, not a GitHub Actions workflow.
+
+To publish new numbers, write a complete dashboard snapshot to the `source` key in the Worker KV namespace. The next nightly run checks it, stamps it and commits both files. The job rejects a snapshot that is missing required sections or contains an em dash or en dash.
+
+Secrets used by the Worker:
+
+- `GITHUB_STATS_TOKEN`: a fine-grained GitHub token with `Contents: Read and write` on `sarang-cmd/freebuff-stats`.
 
 ### Data shape
 
-- `meta`: `title`, `owner`, `date`, `dateLabel`, `dateShort`, `snapshotTime`, `cadence`, `heroNote`.
+- `meta`: `title`, `owner`, `date`, `dateLabel`, `dateShort`, `snapshotTime`, `cadence`, `heroNote`. The nightly job adds `refreshedAt`, an ISO UTC time.
 - `glance`: list of `{ id, value, label, note? }`. The ids are `projects`, `chats`, `running`, `artifacts` and `watchers`.
 - `projects`: list of `{ name, chats }`.
 - `activityByDay`: list of `{ date, chats }` with `YYYY-MM-DD` dates.
