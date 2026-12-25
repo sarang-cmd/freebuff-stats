@@ -8,48 +8,159 @@
     "snapshotTime": "23:45",
     "cadence": "Rebuilt each night",
     "heroNote": "Rebuilt each night from the day's work across every project, active or settled.",
-    "refreshedAt": "2026-12-24T22:46:00Z"
+    "refreshedAt": "2026-12-25T16:10:28Z"
   },
   "glance": [
-    {"id": "projects", "value": 22, "label": "projects"},
-    {"id": "chats", "value": 38, "label": "chats"},
-    {"id": "running", "value": 0, "label": "chats running", "note": "at 23:45"},
-    {"id": "artifacts", "value": 53, "label": "artifacts"},
-    {"id": "watchers", "value": 10, "label": "watchers on"}
+    {
+      "id": "projects",
+      "value": 22,
+      "label": "projects"
+    },
+    {
+      "id": "chats",
+      "value": 38,
+      "label": "chats"
+    },
+    {
+      "id": "running",
+      "value": 0,
+      "label": "chats running",
+      "note": "at 23:45"
+    },
+    {
+      "id": "artifacts",
+      "value": 53,
+      "label": "artifacts"
+    },
+    {
+      "id": "watchers",
+      "value": 10,
+      "label": "watchers on"
+    }
   ],
   "projects": [
-    {"name": "HL Study Dashboard", "chats": 9},
-    {"name": "DragonDetector", "chats": 3},
-    {"name": "Dresden Old Town Walk", "chats": 2},
-    {"name": "Dresden City Guide Map", "chats": 2},
-    {"name": "Space 3D Prompt Collection", "chats": 2},
-    {"name": "Vercel Transfer Audit", "chats": 2},
-    {"name": "sarang-cmd.github.io", "chats": 1},
-    {"name": "OneTap", "chats": 1},
-    {"name": "ByTune", "chats": 1},
-    {"name": "sarang.s-pit-wall", "chats": 1},
-    {"name": "glance", "chats": 1},
-    {"name": "Freebuff Stats Site", "chats": 1},
-    {"name": "AI 2027 On Track", "chats": 1},
-    {"name": "AI Children's Book Studio", "chats": 1},
-    {"name": "Tidewater Scroll Animation", "chats": 1},
-    {"name": "Night Shift Retro Site", "chats": 1},
-    {"name": "Clipdeck", "chats": 1},
-    {"name": "Coffee Shop Dashboard", "chats": 1},
-    {"name": "Streetline", "chats": 1},
-    {"name": "Inkwell Landing Page", "chats": 1},
-    {"name": "Hush 3d Scroll Animation", "chats": 1},
-    {"name": "handy-flow", "chats": 1}
+    {
+      "name": "HL Study Dashboard",
+      "chats": 9
+    },
+    {
+      "name": "DragonDetector",
+      "chats": 3
+    },
+    {
+      "name": "Dresden Old Town Walk",
+      "chats": 2
+    },
+    {
+      "name": "Dresden City Guide Map",
+      "chats": 2
+    },
+    {
+      "name": "Space 3D Prompt Collection",
+      "chats": 2
+    },
+    {
+      "name": "Vercel Transfer Audit",
+      "chats": 2
+    },
+    {
+      "name": "sarang-cmd.github.io",
+      "chats": 1
+    },
+    {
+      "name": "OneTap",
+      "chats": 1
+    },
+    {
+      "name": "ByTune",
+      "chats": 1
+    },
+    {
+      "name": "sarang.s-pit-wall",
+      "chats": 1
+    },
+    {
+      "name": "glance",
+      "chats": 1
+    },
+    {
+      "name": "Freebuff Stats Site",
+      "chats": 1
+    },
+    {
+      "name": "AI 2027 On Track",
+      "chats": 1
+    },
+    {
+      "name": "AI Children's Book Studio",
+      "chats": 1
+    },
+    {
+      "name": "Tidewater Scroll Animation",
+      "chats": 1
+    },
+    {
+      "name": "Night Shift Retro Site",
+      "chats": 1
+    },
+    {
+      "name": "Clipdeck",
+      "chats": 1
+    },
+    {
+      "name": "Coffee Shop Dashboard",
+      "chats": 1
+    },
+    {
+      "name": "Streetline",
+      "chats": 1
+    },
+    {
+      "name": "Inkwell Landing Page",
+      "chats": 1
+    },
+    {
+      "name": "Hush 3d Scroll Animation",
+      "chats": 1
+    },
+    {
+      "name": "handy-flow",
+      "chats": 1
+    }
   ],
   "activityByDay": [
-    {"date": "2026-11-09", "chats": 2},
-    {"date": "2026-12-05", "chats": 1},
-    {"date": "2026-12-15", "chats": 1},
-    {"date": "2026-12-16", "chats": 8},
-    {"date": "2026-12-20", "chats": 1},
-    {"date": "2026-12-21", "chats": 1},
-    {"date": "2026-12-23", "chats": 10},
-    {"date": "2026-12-24", "chats": 14}
+    {
+      "date": "2026-11-09",
+      "chats": 2
+    },
+    {
+      "date": "2026-12-05",
+      "chats": 1
+    },
+    {
+      "date": "2026-12-15",
+      "chats": 1
+    },
+    {
+      "date": "2026-12-16",
+      "chats": 8
+    },
+    {
+      "date": "2026-12-20",
+      "chats": 1
+    },
+    {
+      "date": "2026-12-21",
+      "chats": 1
+    },
+    {
+      "date": "2026-12-23",
+      "chats": 10
+    },
+    {
+      "date": "2026-12-24",
+      "chats": 14
+    }
   ],
   "subagents": {
     "orderedToday": 0,
@@ -58,49 +169,144 @@
     "totalLabel": "0 ordered today, crews from past days add more",
     "pastDaysNote": "The council crews ran on 21 December: 14 in Council A, 14 in Council B and 14 in Council C.",
     "crews": [
-      {"name": "Council A", "count": 14, "note": "21 December"},
-      {"name": "Council B", "count": 14, "note": "21 December"},
-      {"name": "Council C", "count": 14, "note": "21 December"},
-      {"name": "Council D", "count": 0, "note": "Stopped", "state": "stopped"},
-      {"name": "AI 2027 site crew", "count": "10 to 20", "note": "Range"},
-      {"name": "ByTune", "count": "10 to 15", "note": "Per task across 5 tasks"},
-      {"name": "Pitwall", "count": 12, "note": "Logged"},
-      {"name": "lm-subs review", "count": 5, "note": "Logged"},
-      {"name": "Dresden walk", "count": "10+", "note": "At least 10"},
-      {"name": "study dashboard", "count": "several", "note": "Not itemised"}
+      {
+        "name": "Council A",
+        "count": 14,
+        "note": "21 December"
+      },
+      {
+        "name": "Council B",
+        "count": 14,
+        "note": "21 December"
+      },
+      {
+        "name": "Council C",
+        "count": 14,
+        "note": "21 December"
+      },
+      {
+        "name": "Council D",
+        "count": 0,
+        "note": "Stopped",
+        "state": "stopped"
+      },
+      {
+        "name": "AI 2027 site crew",
+        "count": "10 to 20",
+        "note": "Range"
+      },
+      {
+        "name": "ByTune",
+        "count": "10 to 15",
+        "note": "Per task across 5 tasks"
+      },
+      {
+        "name": "Pitwall",
+        "count": 12,
+        "note": "Logged"
+      },
+      {
+        "name": "lm-subs review",
+        "count": 5,
+        "note": "Logged"
+      },
+      {
+        "name": "Dresden walk",
+        "count": "10+",
+        "note": "At least 10"
+      },
+      {
+        "name": "study dashboard",
+        "count": "several",
+        "note": "Not itemised"
+      }
     ]
   },
   "watchers": {
     "total": 10,
     "items": [
-      {"name": "Scheduled jobs", "count": 5},
-      {"name": "App alerts", "count": 5},
-      {"name": "Chat watchers", "count": 0}
+      {
+        "name": "Scheduled jobs",
+        "count": 5
+      },
+      {
+        "name": "App alerts",
+        "count": 5
+      },
+      {
+        "name": "Chat watchers",
+        "count": 0
+      }
     ]
   },
   "alerts": {
     "sources": [
-      {"name": "main Gmail", "count": 674},
-      {"name": "calendar", "count": 20},
-      {"name": "sarang.cmd Gmail", "count": 11},
-      {"name": "infinityrazor3 Gmail", "count": 3},
-      {"name": "GitHub issues", "count": 0}
+      {
+        "name": "main Gmail",
+        "count": 674
+      },
+      {
+        "name": "calendar",
+        "count": 20
+      },
+      {
+        "name": "sarang.cmd Gmail",
+        "count": 11
+      },
+      {
+        "name": "infinityrazor3 Gmail",
+        "count": 3
+      },
+      {
+        "name": "GitHub issues",
+        "count": 0
+      }
     ]
   },
   "artifacts": {
     "documents": 26,
     "dailyRecapCards": 26,
     "recapsByDay": [
-      {"date": "2026-12-15", "count": 3},
-      {"date": "2026-12-16", "count": 3},
-      {"date": "2026-12-17", "count": 3},
-      {"date": "2026-12-18", "count": 3},
-      {"date": "2026-12-19", "count": 3},
-      {"date": "2026-12-20", "count": 3},
-      {"date": "2026-12-21", "count": 3},
-      {"date": "2026-12-22", "count": 3},
-      {"date": "2026-12-23", "count": 3},
-      {"date": "2026-12-24", "count": 3}
+      {
+        "date": "2026-12-15",
+        "count": 3
+      },
+      {
+        "date": "2026-12-16",
+        "count": 3
+      },
+      {
+        "date": "2026-12-17",
+        "count": 3
+      },
+      {
+        "date": "2026-12-18",
+        "count": 3
+      },
+      {
+        "date": "2026-12-19",
+        "count": 3
+      },
+      {
+        "date": "2026-12-20",
+        "count": 3
+      },
+      {
+        "date": "2026-12-21",
+        "count": 3
+      },
+      {
+        "date": "2026-12-22",
+        "count": 3
+      },
+      {
+        "date": "2026-12-23",
+        "count": 3
+      },
+      {
+        "date": "2026-12-24",
+        "count": 3
+      }
     ]
   },
   "tokens": {
@@ -109,7 +315,10 @@
     "output": null,
     "costUsd": null,
     "savedUsd": 2120,
-    "peakDay": {"date": "2026-12-06", "tokens": 602900000},
+    "peakDay": {
+      "date": "2026-12-06",
+      "tokens": 602900000
+    },
     "currentStreak": 21,
     "longestStreak": 21,
     "recent": {
@@ -140,16 +349,49 @@
     "note": "No tokenmaxxing figures yet. Fill tokenmaxxing.mostInChat, tokenmaxxing.closestToLimit and tokenmaxxing.daysAtLimit. The page derives peaks from tokens.peakDay, tokens.byDay and burned.byDay when these are empty."
   },
   "rules": [
-    {"text": "Progress updates every 5 to 7 minutes.", "em": "every 5 to 7 minutes"},
-    {"text": "Never open windows on his laptop.", "em": "Never open windows"},
-    {"text": "No em or en dashes.", "em": "No em or en dashes"},
-    {"text": "Daily recap at 22:00.", "em": "22:00"},
-    {"text": "Ask before Obsidian writes.", "em": "Ask before Obsidian writes"},
-    {"text": "Brief before changes.", "em": "Brief before changes"},
-    {"text": "Five working sessions.", "em": "Five working sessions"},
-    {"text": "One sub-agent per small task.", "em": "One sub-agent per small task"},
-    {"text": "Real photos for guides.", "em": "Real photos"},
-    {"text": "Only say it works after the system shows it.", "em": "Only say it works after the system shows it"},
-    {"text": "For deadlines name the date and say he must act.", "em": "name the date and say he must act"}
+    {
+      "text": "Progress updates every 5 to 7 minutes.",
+      "em": "every 5 to 7 minutes"
+    },
+    {
+      "text": "Never open windows on his laptop.",
+      "em": "Never open windows"
+    },
+    {
+      "text": "No em or en dashes.",
+      "em": "No em or en dashes"
+    },
+    {
+      "text": "Daily recap at 22:00.",
+      "em": "22:00"
+    },
+    {
+      "text": "Ask before Obsidian writes.",
+      "em": "Ask before Obsidian writes"
+    },
+    {
+      "text": "Brief before changes.",
+      "em": "Brief before changes"
+    },
+    {
+      "text": "Five working sessions.",
+      "em": "Five working sessions"
+    },
+    {
+      "text": "One sub-agent per small task.",
+      "em": "One sub-agent per small task"
+    },
+    {
+      "text": "Real photos for guides.",
+      "em": "Real photos"
+    },
+    {
+      "text": "Only say it works after the system shows it.",
+      "em": "Only say it works after the system shows it"
+    },
+    {
+      "text": "For deadlines name the date and say he must act.",
+      "em": "name the date and say he must act"
+    }
   ]
 }
