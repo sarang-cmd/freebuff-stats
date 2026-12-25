@@ -53,7 +53,23 @@ To publish new numbers, write a complete dashboard snapshot to `data.json` on `m
 - `watchers`: `total` and `items` as a list of `{ name, count }`.
 - `alerts`: `sources` as a list of `{ name, count }`.
 - `artifacts`: `documents`, `dailyRecapCards` and `recapsByDay` as a list of `{ date, count }`.
+- `tokens`: `total`, `input`, `output`, `costUsd`, `savedUsd`, `peakDay` as `{ date, tokens }`, `currentStreak`, `longestStreak`, `recent` as `{ days, messages, total, input, cacheRead, output }`, `mostInChat` as `{ name, tokens }`, `byDay` as a list of `{ date, tokens }`, `source` and `note`. Any figure may be `null` or an empty list. The page uses `recent.input` and `recent.output` on the input and output cards when lifetime input and output are empty, and labels those cards with the recent window.
+- `burned`: `today` as `{ used, limit, remaining? }` in freebucks, `peak` as `{ date, used, limit }`, `byDay` as a list of `{ date, used, limit }`, `source` and `note`.
+- `tokenmaxxing`: `peakDay` as `{ date, tokens }`, `mostInChat` as `{ name, tokens }`, `closestToLimit` as `{ date, used, limit, percent? }`, `daysAtLimit` and `note`. The page falls back to `tokens` and `burned` when these are empty.
 - `rules`: list of `{ text, em }`, where `em` is the phrase shown in italic inside `text`.
+
+### Token, burn and tokenmaxxing data
+
+The page shows tokens, burn and tokenmaxxing in chapters 07 and 08. Every value reads from the fields above. When a field is empty, the page shows `Not yet` and names the field and its source. No token figure is estimated. Burn is measured in freebucks, where one hour equals 5 freebucks.
+
+Real sources for these fields:
+
+- Freebuff account Usage settings (`freebuff.com/?settings=usage`) show spend and allowance over time, and provider cost.
+- The Freebuff CLI `/usage` and `/stats` commands print the account usage summary.
+- The usage summary carries lifetime tokens (`totalTokens`, `inputTokens`, `outputTokens`, `costUsd`), the first token date, the peak token day, token days for the activity map, recent usage and sessions by model. Map these to `tokens`.
+- The session snapshot from `GET /api/v1/freebuff/session` carries daily freebucks (`limit`, `spent`, `remaining`) and the wallet. Map these to `burned.today` and `burned.byDay`.
+- Session charges show freebucks charged and returned per session. Use them for daily burn history in `burned.byDay` and `burned.peak`.
+- Freebuff usage summaries are per account day, not per chat, so `tokens.mostInChat` needs a measured figure from another source before it can be filled.
 
 ## Design and behavior
 
