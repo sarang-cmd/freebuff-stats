@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freebuff by the numbers / 21 December 2026</title>
-<meta name="description" content="A nightly ledger of Sarang's Freebuff activity: projects, chats, crews, watchers, alerts, artifacts and standing rules.">
+<meta name="description" content="A nightly ledger of Sarang's Freebuff activity: projects, chats, crews, watchers, alerts, artifacts, tokens, burn, tokenmaxxing and standing rules.">
 <meta name="theme-color" content="#0b0a09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a09'/%3E%3Cpath d='M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11' stroke='%23ff6534' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,6 +115,7 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 </style>
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
+<script src="tokens.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -138,7 +139,7 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 <div class="wrap index-panel__inner">
 <div class="index-panel__top">
 <span class="kicker"><span class="kicker__num">00</span> Contents</span>
-<span class="index-panel__hint">Eight chapters / one sitting</span>
+<span class="index-panel__hint">Ten chapters / one sitting</span>
 </div>
 <nav class="index-nav" aria-label="Page index">
 <p class="index-panel__title">Read the <em>ledger.</em></p>
@@ -149,8 +150,10 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 <li><a href="#crews"><span class="index-nav__num">04</span><span class="index-nav__name">Sub-agents</span><span class="index-nav__note">Crew ledger</span></a></li>
 <li><a href="#watchers"><span class="index-nav__num">05</span><span class="index-nav__name">Watchers and alerts</span><span class="index-nav__note">Watch log</span></a></li>
 <li><a href="#artifacts"><span class="index-nav__num">06</span><span class="index-nav__name">Artifacts and recaps</span><span class="index-nav__note">Documents and cards</span></a></li>
-<li><a href="#rules"><span class="index-nav__num">07</span><span class="index-nav__name">Your rules, wired in</span><span class="index-nav__note">Standing rules</span></a></li>
-<li><a href="#updates"><span class="index-nav__num">08</span><span class="index-nav__name">How this page updates</span><span class="index-nav__note">Colophon</span></a></li>
+<li><a href="#tokens"><span class="index-nav__num">07</span><span class="index-nav__name">Tokens and burn</span><span class="index-nav__note">Use and spend</span></a></li>
+<li><a href="#tokenmaxxing"><span class="index-nav__num">08</span><span class="index-nav__name">Tokenmaxxing</span><span class="index-nav__note">Peaks and limits</span></a></li>
+<li><a href="#rules"><span class="index-nav__num">09</span><span class="index-nav__name">Your rules, wired in</span><span class="index-nav__note">Standing rules</span></a></li>
+<li><a href="#updates"><span class="index-nav__num">10</span><span class="index-nav__name">How this page updates</span><span class="index-nav__note">Colophon</span></a></li>
 </ol>
 </nav>
 <div class="index-panel__foot">
@@ -160,7 +163,7 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 </div>
 </div>
 <aside class="progress-rail" aria-hidden="true">
-<span class="rail__readout"><b id="railChapter">00</b><i>/ 08</i></span>
+<span class="rail__readout"><b id="railChapter">00</b><i>/ 10</i></span>
 <div class="rail__track" id="railTrack"><span class="rail__fill" id="railFill"></span></div>
 <span class="rail__word">Scroll</span>
 </aside>
@@ -194,7 +197,7 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 </div>
 <div class="hero__bottom hero-entrance" style="--d:1.02s">
 <a class="hero__scroll" href="#glance"><span>Begin</span><i aria-hidden="true"></i></a>
-<span class="hero__chapters">Eight chapters <i>/</i> 01 snapshot</span>
+<span class="hero__chapters">Ten chapters <i>/</i> 01 snapshot</span>
 </div>
 </div>
 </section>
@@ -375,11 +378,75 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 </div>
 </div>
 </section>
-<section class="rules" id="rules" data-chapter="07" data-label="Your rules">
+<section class="chapter tokens" id="tokens" data-chapter="07" data-label="Tokens and burn">
+<div class="wrap">
+<header class="chapter-head reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">07</span> Fuel</span>
+<span class="chapter-head__side">Token ledger / daily burn</span>
+</div>
+<div class="chapter-head__row">
+<h2 class="section-title">Tokens <em>and burn</em></h2>
+<p class="deck" id="tokensDeck">No token figures yet. Fill <code>tokens.total</code>, <code>tokens.input</code>, <code>tokens.output</code>, <code>tokens.costUsd</code>, <code>tokens.peakDay</code> and <code>tokens.byDay</code> from Freebuff Usage or the CLI.</p>
+</div>
+</header>
+<div class="stats" id="tokenStats" role="list" aria-label="Tokens and burn"></div>
+<div class="fuel__grid">
+<div class="fuel__panel reveal" style="--delay:100ms">
+<figure class="bar-figure" data-chart="token-days">
+<figcaption class="figure-cap"><span>Tokens per day, busiest first</span><span id="tokenCap">No days yet</span></figcaption>
+<ol class="hbars" id="tokenDayList" aria-label="Tokens per day"></ol>
+<p class="fuel__empty" id="tokenDayEmpty">No token days yet. Fill <code>tokens.byDay</code> from Freebuff account Usage (<code>freebuff.com/?settings=usage</code>) or the CLI <code>/usage</code> and <code>/stats</code> commands.</p>
+<p class="figure-note" id="tokenNote"></p>
+</figure>
+</div>
+<div class="fuel__panel reveal" style="--delay:180ms">
+<div class="burn-meter" id="burnMeter" data-chart="burn-meter">
+<div class="burn-meter__head">
+<span class="burn-meter__label">Burned today, freebucks</span>
+<span class="burn-meter__value is-empty" id="burnPercent">Not yet</span>
+</div>
+<div class="burn-meter__track" aria-hidden="true"><span class="burn-meter__fill" id="burnFill"></span></div>
+<div class="burn-meter__foot" id="burnFoot">No burn figures yet. Fill <code>burned.today.used</code> and <code>burned.today.limit</code> in freebucks from <code>GET /api/v1/freebuff/session</code>.</div>
+</div>
+<figure class="bar-figure fuel__burn-days" data-chart="burn-days">
+<figcaption class="figure-cap"><span>Burn by day, closest to the limit first</span><span id="burnCap">No days yet</span></figcaption>
+<ol class="burn-list" id="burnDayList" aria-label="Burn by day"></ol>
+<p class="fuel__empty" id="burnDayEmpty">No burn days yet. Fill <code>burned.today</code> and <code>burned.byDay</code> in freebucks from <code>GET /api/v1/freebuff/session</code> and session charges.</p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="chapter maxing" id="tokenmaxxing" data-chapter="08" data-label="Tokenmaxxing">
+<div class="wrap">
+<header class="chapter-head reveal">
+<div class="chapter-head__meta">
+<span class="kicker"><span class="kicker__num">08</span> Maxing</span>
+<span class="chapter-head__side">Peaks / limits</span>
+</div>
+<div class="chapter-head__row">
+<h2 class="section-title">Token<em>maxxing</em></h2>
+<p class="deck" id="maxingDeck">No tokenmaxxing figures yet. Fill <code>tokenmaxxing.peakDay</code>, <code>tokenmaxxing.mostInChat</code>, <code>tokenmaxxing.closestToLimit</code> and <code>tokenmaxxing.daysAtLimit</code>.</p>
+</div>
+</header>
+<div class="stats" id="maxingStats" role="list" aria-label="Tokenmaxxing stats"></div>
+<div class="maxing__grid">
+<ol class="maxing-list reveal" id="maxingList" aria-label="Tokenmaxxing peaks"></ol>
+<aside class="maxing__aside reveal" style="--delay:120ms">
+<span class="micro">What counts as tokenmaxxing</span>
+<p class="maxing__copy">A token day totals input and output tokens. Burn is freebucks spent against the daily limit. One hour equals 5 freebucks. Closest to the limit is the highest share of that limit used in one day.</p>
+<p class="maxing__copy maxing__copy--muted">Freebuff usage is counted per account day, not per chat. The most tokens in one chat stays empty until a measured figure is added to <code>tokens.mostInChat</code>.</p>
+<p class="maxing__copy maxing__copy--muted">Token fields come from Freebuff Usage (<code>freebuff.com/?settings=usage</code>) or CLI <code>/usage</code> and <code>/stats</code>. Burn fields come from <code>GET /api/v1/freebuff/session</code> and session charges, in freebucks.</p>
+</aside>
+</div>
+</div>
+</section>
+<section class="rules" id="rules" data-chapter="09" data-label="Your rules">
 <div class="wrap rules__grid">
 <div class="rules__intro reveal">
 <div class="chapter-head__meta chapter-head__meta--paper">
-<span class="kicker kicker--paper"><span class="kicker__num">07</span> Standing rules</span>
+<span class="kicker kicker--paper"><span class="kicker__num">09</span> Standing rules</span>
 <span class="chapter-head__side">Wired in</span>
 </div>
 <h2 class="section-title">Your rules, <em>wired in.</em></h2>
@@ -392,12 +459,12 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 <ol class="rules-list" id="rulesList" aria-label="Standing rules"></ol>
 </div>
 </section>
-<section class="chapter updates" id="updates" data-chapter="08" data-label="How this page updates">
+<section class="chapter updates" id="updates" data-chapter="10" data-label="How this page updates">
 <div class="wrap">
 <div class="updates__grid">
 <div class="updates__intro reveal">
 <div class="chapter-head__meta">
-<span class="kicker"><span class="kicker__num">08</span> Colophon</span>
+<span class="kicker"><span class="kicker__num">10</span> Colophon</span>
 <span class="chapter-head__side">One data file</span>
 </div>
 <h2 class="section-title section-title--small">How this page <em>updates</em></h2>
@@ -432,6 +499,125 @@ html.js .reveal.is-visible{opacity:1;transform:translateY(0)}
 </div>
 </section>
 </main>
-<script id="data-fallback" type="application/json">{"meta":{"title":"Freebuff by the numbers","owner":"Sarang","date":"2026-12-24","dateLabel":"24 December 2026","dateShort":"24.12.2026","snapshotTime":"23:45","cadence":"Rebuilt each night","heroNote":"Rebuilt each night from the day's work across every project, active or settled.","refreshedAt":"2026-12-25T16:10:28Z"},"glance":[{"id":"projects","value":22,"label":"projects"},{"id":"chats","value":38,"label":"chats"},{"id":"running","value":0,"label":"chats running","note":"at 23:45"},{"id":"artifacts","value":53,"label":"artifacts"},{"id":"watchers","value":10,"label":"watchers on"}],"projects":[{"name":"HL Study Dashboard","chats":9},{"name":"DragonDetector","chats":3},{"name":"Dresden Old Town Walk","chats":2},{"name":"Dresden City Guide Map","chats":2},{"name":"Space 3D Prompt Collection","chats":2},{"name":"Vercel Transfer Audit","chats":2},{"name":"sarang-cmd.github.io","chats":1},{"name":"OneTap","chats":1},{"name":"ByTune","chats":1},{"name":"sarang.s-pit-wall","chats":1},{"name":"glance","chats":1},{"name":"Freebuff Stats Site","chats":1},{"name":"AI 2027 On Track","chats":1},{"name":"AI Children's Book Studio","chats":1},{"name":"Tidewater Scroll Animation","chats":1},{"name":"Night Shift Retro Site","chats":1},{"name":"Clipdeck","chats":1},{"name":"Coffee Shop Dashboard","chats":1},{"name":"Streetline","chats":1},{"name":"Inkwell Landing Page","chats":1},{"name":"Hush 3d Scroll Animation","chats":1},{"name":"handy-flow","chats":1}],"activityByDay":[{"date":"2026-11-09","chats":2},{"date":"2026-12-05","chats":1},{"date":"2026-12-15","chats":1},{"date":"2026-12-16","chats":8},{"date":"2026-12-20","chats":1},{"date":"2026-12-21","chats":1},{"date":"2026-12-23","chats":10},{"date":"2026-12-24","chats":14}],"subagents":{"orderedToday":0,"floorLabel":"Crews ordered, a floor","floorNote":"No new crews were ordered today.","totalLabel":"0 ordered today, crews from past days add more","pastDaysNote":"The council crews ran on 21 December: 14 in Council A, 14 in Council B and 14 in Council C.","crews":[{"name":"Council A","count":14,"note":"21 December"},{"name":"Council B","count":14,"note":"21 December"},{"name":"Council C","count":14,"note":"21 December"},{"name":"Council D","count":0,"note":"Stopped","state":"stopped"},{"name":"AI 2027 site crew","count":"10 to 20","note":"Range"},{"name":"ByTune","count":"10 to 15","note":"Per task across 5 tasks"},{"name":"Pitwall","count":12,"note":"Logged"},{"name":"lm-subs review","count":5,"note":"Logged"},{"name":"Dresden walk","count":"10+","note":"At least 10"},{"name":"study dashboard","count":"several","note":"Not itemised"}]},"watchers":{"total":10,"items":[{"name":"Scheduled jobs","count":5},{"name":"App alerts","count":5},{"name":"Chat watchers","count":0}]},"alerts":{"sources":[{"name":"main Gmail","count":674},{"name":"calendar","count":20},{"name":"sarang.cmd Gmail","count":11},{"name":"infinityrazor3 Gmail","count":3},{"name":"GitHub issues","count":0}]},"artifacts":{"documents":26,"dailyRecapCards":26,"recapsByDay":[{"date":"2026-12-15","count":3},{"date":"2026-12-16","count":3},{"date":"2026-12-17","count":3},{"date":"2026-12-18","count":3},{"date":"2026-12-19","count":3},{"date":"2026-12-20","count":3},{"date":"2026-12-21","count":3},{"date":"2026-12-22","count":3},{"date":"2026-12-23","count":3},{"date":"2026-12-24","count":3}]},"tokens":{"total":3010000000,"input":null,"output":null,"costUsd":null,"savedUsd":2120,"peakDay":{"date":"2026-12-06","tokens":602900000},"currentStreak":21,"longestStreak":21,"recent":{"days":7,"messages":7516,"total":1070000000,"input":1050000000,"cacheRead":991000000,"output":11300000},"mostInChat":null,"byDay":[],"source":"Freebuff Usage settings, 25 December 2026","note":"Still missing: tokens.byDay, lifetime tokens.input and tokens.output, and tokens.mostInChat. Fill tokens.byDay from Freebuff Usage daily tokens and tokens.mostInChat only from a measured per-chat figure."},"burned":{"today":null,"peak":null,"byDay":[],"source":"","note":"No burn figures yet. Fill burned.today (used, limit, remaining) and burned.byDay in freebucks from GET /api/v1/freebuff/session and session charges. Fill burned.peak from the highest burn day."},"tokenmaxxing":{"peakDay":null,"mostInChat":null,"closestToLimit":null,"daysAtLimit":null,"note":"No tokenmaxxing figures yet. Fill tokenmaxxing.mostInChat, tokenmaxxing.closestToLimit and tokenmaxxing.daysAtLimit. The page derives peaks from tokens.peakDay, tokens.byDay and burned.byDay when these are empty."},"rules":[{"text":"Progress updates every 5 to 7 minutes.","em":"every 5 to 7 minutes"},{"text":"Never open windows on his laptop.","em":"Never open windows"},{"text":"No em or en dashes.","em":"No em or en dashes"},{"text":"Daily recap at 22:00.","em":"22:00"},{"text":"Ask before Obsidian writes.","em":"Ask before Obsidian writes"},{"text":"Brief before changes.","em":"Brief before changes"},{"text":"Five working sessions.","em":"Five working sessions"},{"text":"One sub-agent per small task.","em":"One sub-agent per small task"},{"text":"Real photos for guides.","em":"Real photos"},{"text":"Only say it works after the system shows it.","em":"Only say it works after the system shows it"},{"text":"For deadlines name the date and say he must act.","em":"name the date and say he must act"}]}</script>
+<script id="data-fallback" type="application/json">{
+  "meta": {
+    "title": "Freebuff by the numbers",
+    "owner": "Sarang",
+    "date": "2026-12-24",
+    "dateLabel": "24 December 2026",
+    "dateShort": "24.12.2026",
+    "snapshotTime": "23:45",
+    "cadence": "Rebuilt each night",
+    "heroNote": "Rebuilt each night from the day's work across every project, active or settled.",
+    "refreshedAt": "2026-12-24T22:46:00Z"
+  },
+  "glance": [
+    {"id": "projects", "value": 22, "label": "projects"},
+    {"id": "chats", "value": 38, "label": "chats"},
+    {"id": "running", "value": 0, "label": "chats running", "note": "at 23:45"},
+    {"id": "artifacts", "value": 53, "label": "artifacts"},
+    {"id": "watchers", "value": 10, "label": "watchers on"}
+  ],
+  "projects": [
+    {"name": "HL Study Dashboard", "chats": 9},
+    {"name": "DragonDetector", "chats": 3},
+    {"name": "Dresden Old Town Walk", "chats": 2},
+    {"name": "Dresden City Guide Map", "chats": 2},
+    {"name": "Space 3D Prompt Collection", "chats": 2},
+    {"name": "Vercel Transfer Audit", "chats": 2},
+    {"name": "sarang-cmd.github.io", "chats": 1},
+    {"name": "OneTap", "chats": 1},
+    {"name": "ByTune", "chats": 1},
+    {"name": "sarang.s-pit-wall", "chats": 1},
+    {"name": "glance", "chats": 1},
+    {"name": "Freebuff Stats Site", "chats": 1},
+    {"name": "AI 2027 On Track", "chats": 1},
+    {"name": "AI Children's Book Studio", "chats": 1},
+    {"name": "Tidewater Scroll Animation", "chats": 1},
+    {"name": "Night Shift Retro Site", "chats": 1},
+    {"name": "Clipdeck", "chats": 1},
+    {"name": "Coffee Shop Dashboard", "chats": 1},
+    {"name": "Streetline", "chats": 1},
+    {"name": "Inkwell Landing Page", "chats": 1},
+    {"name": "Hush 3d Scroll Animation", "chats": 1},
+    {"name": "handy-flow", "chats": 1}
+  ],
+  "activityByDay": [
+    {"date": "2026-11-09", "chats": 2},
+    {"date": "2026-12-05", "chats": 1},
+    {"date": "2026-12-15", "chats": 1},
+    {"date": "2026-12-16", "chats": 8},
+    {"date": "2026-12-20", "chats": 1},
+    {"date": "2026-12-21", "chats": 1},
+    {"date": "2026-12-23", "chats": 10},
+    {"date": "2026-12-24", "chats": 14}
+  ],
+  "subagents": {
+    "orderedToday": 0,
+    "floorLabel": "Crews ordered, a floor",
+    "floorNote": "No new crews were ordered today.",
+    "totalLabel": "0 ordered today, crews from past days add more",
+    "pastDaysNote": "The council crews ran on 21 December: 14 in Council A, 14 in Council B and 14 in Council C.",
+    "crews": [
+      {"name": "Council A", "count": 14, "note": "21 December"},
+      {"name": "Council B", "count": 14, "note": "21 December"},
+      {"name": "Council C", "count": 14, "note": "21 December"},
+      {"name": "Council D", "count": 0, "note": "Stopped", "state": "stopped"},
+      {"name": "AI 2027 site crew", "count": "10 to 20", "note": "Range"},
+      {"name": "ByTune", "count": "10 to 15", "note": "Per task across 5 tasks"},
+      {"name": "Pitwall", "count": 12, "note": "Logged"},
+      {"name": "lm-subs review", "count": 5, "note": "Logged"},
+      {"name": "Dresden walk", "count": "10+", "note": "At least 10"},
+      {"name": "study dashboard", "count": "several", "note": "Not itemised"}
+    ]
+  },
+  "watchers": {
+    "total": 10,
+    "items": [
+      {"name": "Scheduled jobs", "count": 5},
+      {"name": "App alerts", "count": 5},
+      {"name": "Chat watchers", "count": 0}
+    ]
+  },
+  "alerts": {
+    "sources": [
+      {"name": "main Gmail", "count": 674},
+      {"name": "calendar", "count": 20},
+      {"name": "sarang.cmd Gmail", "count": 11},
+      {"name": "infinityrazor3 Gmail", "count": 3},
+      {"name": "GitHub issues", "count": 0}
+    ]
+  },
+  "artifacts": {
+    "documents": 26,
+    "dailyRecapCards": 26,
+    "recapsByDay": [
+      {"date": "2026-12-15", "count": 3},
+      {"date": "2026-12-16", "count": 3},
+      {"date": "2026-12-17", "count": 3},
+      {"date": "2026-12-18", "count": 3},
+      {"date": "2026-12-19", "count": 3},
+      {"date": "2026-12-20", "count": 3},
+      {"date": "2026-12-21", "count": 3},
+      {"date": "2026-12-22", "count": 3},
+      {"date": "2026-12-23", "count": 3},
+      {"date": "2026-12-24", "count": 3}
+    ]
+  },
+  "rules": [
+    {"text": "Progress updates every 5 to 7 minutes.", "em": "every 5 to 7 minutes"},
+    {"text": "Never open windows on his laptop.", "em": "Never open windows"},
+    {"text": "No em or en dashes.", "em": "No em or en dashes"},
+    {"text": "Daily recap at 22:00.", "em": "22:00"},
+    {"text": "Ask before Obsidian writes.", "em": "Ask before Obsidian writes"},
+    {"text": "Brief before changes.", "em": "Brief before changes"},
+    {"text": "Five working sessions.", "em": "Five working sessions"},
+    {"text": "One sub-agent per small task.", "em": "One sub-agent per small task"},
+    {"text": "Real photos for guides.", "em": "Real photos"},
+    {"text": "Only say it works after the system shows it.", "em": "Only say it works after the system shows it"},
+    {"text": "For deadlines name the date and say he must act.", "em": "name the date and say he must act"}
+  ]
+}
+</script>
 </body>
 </html>
