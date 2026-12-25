@@ -7,6 +7,7 @@ A public, single-page ledger of Sarang's Freebuff activity for 21 December 2026.
 - `index.html` contains the page structure and a matching snapshot for direct file opens.
 - `styles.css` holds the dark editorial layout, responsive rules, canvas atmosphere and motion.
 - `app.js` loads the data, renders every count, chart and table, and runs the index panel, scroll rail and reveal animations.
+- `tokens.js` renders the Tokens and burn and Tokenmaxxing sections from the token and burn fields.
 - `data.json` is the canonical data source.
 - `README.md` is this file.
 
