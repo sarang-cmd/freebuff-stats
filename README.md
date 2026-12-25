@@ -24,24 +24,28 @@ You can also open `index.html` directly from disk. Browsers block `fetch()` for 
 
 ## Nightly refresh
 
-A scheduled Cloudflare Worker runs at 22:00 UTC each day. It reads the source snapshot from Cloudflare Workers KV, stamps `meta.refreshedAt`, and writes two files in one commit on `main`:
+A Cloudflare Worker checks the repository every 5 minutes. On each check, it reads `data.json` and `index.html` from `main` and compares the `data.json` snapshot with the inline snapshot in `index.html`.
+
+When the two snapshots differ, the Worker stamps `meta.refreshedAt`, validates the snapshot, and writes two files in one commit on `main`:
 
 - `data.json`, the canonical data served with the page.
 - The `<script id="data-fallback" type="application/json">` block in `index.html`, with the same data for direct file opens.
 
+When the two snapshots match, the Worker makes no commit.
+
 GitHub Pages serves the new files after its normal build, usually within a minute.
 
-The Worker is `freebuff-stats-refresh`. Its health endpoint is `https://freebuff-stats-refresh.scmd.workers.dev/`. The schedule is a Cloudflare cron trigger, not a GitHub Actions workflow.
+The Worker is `freebuff-stats-refresh`. Its health endpoint is `https://freebuff-stats-refresh.scmd.workers.dev/`. It runs on a Cloudflare cron trigger, not a GitHub Actions workflow.
 
 The Worker authenticates as a private GitHub App named `Freebuff Stats Refresh`, installed on this repository only. The app has `Contents: Read and write` for `sarang-cmd/freebuff-stats`. Its private key lives in Cloudflare Workers KV. Each run mints a short-lived installation token, so no personal access token is needed.
 
 To set up or reconnect the app, open `https://freebuff-stats-refresh.scmd.workers.dev/setup`. The page asks GitHub to create the app, then asks you to install it on `sarang-cmd/freebuff-stats`.
 
-To publish new numbers, write a complete dashboard snapshot to the `source` key in the Worker KV namespace. The next nightly run checks it, stamps it and commits both files. The job rejects a snapshot that is missing required sections or contains an em dash or en dash.
+To publish new numbers, write a complete dashboard snapshot to `data.json` on `main`. The next check, within 5 minutes, stamps it, updates the inline snapshot in `index.html` to match, and commits both files. The job rejects a snapshot that is missing required sections or contains an em dash or en dash.
 
 ### Data shape
 
-- `meta`: `title`, `owner`, `date`, `dateLabel`, `dateShort`, `snapshotTime`, `cadence`, `heroNote`. The nightly job adds `refreshedAt`, an ISO UTC time.
+- `meta`: `title`, `owner`, `date`, `dateLabel`, `dateShort`, `snapshotTime`, `cadence`, `heroNote`. The Worker stamps `refreshedAt`, an ISO UTC time, when it syncs a new snapshot.
 - `glance`: list of `{ id, value, label, note? }`. The ids are `projects`, `chats`, `running`, `artifacts` and `watchers`.
 - `projects`: list of `{ name, chats }`.
 - `activityByDay`: list of `{ date, chats }` with `YYYY-MM-DD` dates.
