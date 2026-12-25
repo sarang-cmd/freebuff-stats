@@ -103,6 +103,42 @@
       {"date": "2026-12-24", "count": 3}
     ]
   },
+  "tokens": {
+    "total": 3010000000,
+    "input": null,
+    "output": null,
+    "costUsd": null,
+    "savedUsd": 2120,
+    "peakDay": {"date": "2026-12-06", "tokens": 602900000},
+    "currentStreak": 21,
+    "longestStreak": 21,
+    "recent": {
+      "days": 7,
+      "messages": 7516,
+      "total": 1070000000,
+      "input": 1050000000,
+      "cacheRead": 991000000,
+      "output": 11300000
+    },
+    "mostInChat": null,
+    "byDay": [],
+    "source": "Freebuff Usage settings, 25 December 2026",
+    "note": "Still missing: tokens.byDay, lifetime tokens.input and tokens.output, and tokens.mostInChat. Fill tokens.byDay from Freebuff Usage daily tokens and tokens.mostInChat only from a measured per-chat figure."
+  },
+  "burned": {
+    "today": null,
+    "peak": null,
+    "byDay": [],
+    "source": "",
+    "note": "No burn figures yet. Fill burned.today (used, limit, remaining) and burned.byDay in freebucks from GET /api/v1/freebuff/session and session charges. Fill burned.peak from the highest burn day."
+  },
+  "tokenmaxxing": {
+    "peakDay": null,
+    "mostInChat": null,
+    "closestToLimit": null,
+    "daysAtLimit": null,
+    "note": "No tokenmaxxing figures yet. Fill tokenmaxxing.mostInChat, tokenmaxxing.closestToLimit and tokenmaxxing.daysAtLimit. The page derives peaks from tokens.peakDay, tokens.byDay and burned.byDay when these are empty."
+  },
   "rules": [
     {"text": "Progress updates every 5 to 7 minutes.", "em": "every 5 to 7 minutes"},
     {"text": "Never open windows on his laptop.", "em": "Never open windows"},
