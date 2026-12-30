@@ -2,9 +2,9 @@
   "meta": {
     "title": "Freebuff by the numbers",
     "owner": "Sarang",
-    "date": "2026-12-29",
-    "dateLabel": "29 December 2026",
-    "dateShort": "29.12.2026",
+    "date": "2026-12-30",
+    "dateLabel": "30 December 2026",
+    "dateShort": "30.12.2026",
     "snapshotTime": "23:45",
     "cadence": "Rebuilt each night",
     "heroNote": "Rebuilt each night from the day's work across every project, active or settled.",
@@ -13,7 +13,7 @@
   "glance": [
     {
       "id": "projects",
-      "value": 31,
+      "value": 32,
       "label": "projects"
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "id": "artifacts",
-      "value": 89,
+      "value": 92,
       "label": "artifacts"
     },
     {
@@ -48,15 +48,15 @@
       "chats": 8
     },
     {
+      "name": "Hall Pass Research",
+      "chats": 4
+    },
+    {
       "name": "Threshold Teardown",
       "chats": 4
     },
     {
       "name": "Vercel Fast Origin Transfer Audit",
-      "chats": 4
-    },
-    {
-      "name": "Hall Pass Research",
       "chats": 4
     },
     {
@@ -162,6 +162,10 @@
     {
       "name": "Mouse Manager Pro",
       "chats": 1
+    },
+    {
+      "name": "API service",
+      "chats": 0
     }
   ],
   "activityByDay": [
@@ -190,10 +194,6 @@
       "chats": 1
     },
     {
-      "date": "2026-12-23",
-      "chats": 3
-    },
-    {
       "date": "2026-12-24",
       "chats": 1
     },
@@ -203,18 +203,22 @@
     },
     {
       "date": "2026-12-28",
-      "chats": 5
+      "chats": 2
     },
     {
       "date": "2026-12-29",
-      "chats": 36
+      "chats": 14
+    },
+    {
+      "date": "2026-12-30",
+      "chats": 28
     }
   ],
   "subagents": {
-    "orderedToday": 1,
+    "orderedToday": 0,
     "floorLabel": "Crews ordered, a floor",
-    "floorNote": "One council review ran today: Tally redesign A.",
-    "totalLabel": "1 ordered today, crews from past days add more",
+    "floorNote": "No council or sub-agent review started today.",
+    "totalLabel": "0 ordered today, crews from past days add more",
     "pastDaysNote": "The council crews ran on 21 December: 14 in Council A, 14 in Council B and 14 in Council C.",
     "crews": [
       {
@@ -291,15 +295,15 @@
     "sources": [
       {
         "name": "main Gmail",
-        "count": 772
+        "count": 792
       },
       {
         "name": "calendar",
-        "count": 28
+        "count": 29
       },
       {
         "name": "sarang.cmd Gmail",
-        "count": 23
+        "count": 24
       },
       {
         "name": "infinityrazor3 Gmail",
@@ -312,8 +316,8 @@
     ]
   },
   "artifacts": {
-    "documents": 79,
-    "dailyRecapCards": 47,
+    "documents": 82,
+    "dailyRecapCards": 50,
     "recapsByDay": [
       {
         "date": "2026-12-15",
@@ -374,6 +378,10 @@
       {
         "date": "2026-12-29",
         "count": 4
+      },
+      {
+        "date": "2026-12-30",
+        "count": 3
       }
     ]
   },
